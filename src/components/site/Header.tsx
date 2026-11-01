@@ -1,5 +1,6 @@
 "use client";
 
+import { projects } from "@content/projects";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { WorkSwitch } from "./WorkSwitch";
@@ -17,6 +18,8 @@ export function Header() {
   const nav = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const home = pathname === "/";
+  // Only case studies with results carry notes, so the switch would do nothing anywhere else.
+  const hasNotes = projects.some((project) => pathname.includes(project.slug) && project.results.length > 0);
 
   useEffect(() => {
     function place() {
@@ -48,8 +51,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        {/* Only case studies carry notes, so the switch would do nothing anywhere else. */}
-        {pathname.startsWith("/work/") ? <WorkSwitch /> : <span aria-hidden="true" />}
+        {hasNotes ? <WorkSwitch /> : <span aria-hidden="true" />}
       </div>
     </header>
   );

@@ -2,10 +2,12 @@ import { planned, projects } from "@content/projects";
 import { Field } from "@/components/prose/Field";
 import { Plate } from "@/components/project/Plate";
 import { ProjectTitle } from "@/components/project/ProjectTitle";
+import { Sketch } from "@/components/project/Sketch";
 import { WallLabel } from "@/components/project/WallLabel";
 
 export function CaseFiles() {
-  const [lead, ...others] = projects.filter((project) => !project.study);
+  const [lead, ...others] = projects.filter((project) => !project.study && !project.upcoming);
+  const upcoming = projects.filter((project) => project.upcoming);
   const studies = projects.filter((project) => project.study);
 
   return (
@@ -42,6 +44,22 @@ export function CaseFiles() {
               <p className="tag data">{project.tag}</p>
               <p>{project.summary}</p>
               <p className="data"><a href={`/work/${project.slug}/`}>Read the case file</a></p>
+            </div>
+          </article>
+        ))}
+
+        {upcoming.map((project) => (
+          <article key={project.slug} className="upcoming">
+            <div className="upcoming-title">
+              <p className="status data">{project.tag}</p>
+              <h2 className="title-lg">
+                <a href={`/work/${project.slug}/`} className="plain"><ProjectTitle project={project} /></a>
+              </h2>
+              <p>{project.summary}</p>
+              <p className="data"><a href={`/work/${project.slug}/`}>See the plan</a></p>
+            </div>
+            <div className="upcoming-sketch">
+              <Sketch />
             </div>
           </article>
         ))}

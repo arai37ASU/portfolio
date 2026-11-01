@@ -24,6 +24,7 @@ export async function startMotion() {
   revealBlocks(gsap);
   openPlates(gsap);
   drawClosingRules(gsap);
+  drawSketches(gsap);
   if (finePointer) followCursor(gsap);
 }
 
@@ -174,6 +175,22 @@ function drawClosingRules(gsap: Gsap) {
   if (!document.querySelector(".close .fillet")) return;
   gsap.from(".close .fillet i:nth-child(odd)", { scaleX: 0, transformOrigin: "right", duration: 1.1, ease: "power2.inOut", scrollTrigger: trigger });
   gsap.from(".close .fillet i:nth-child(even)", { scaleY: 0, transformOrigin: "bottom", duration: 1.1, ease: "power2.inOut", scrollTrigger: trigger });
+}
+
+// The sketch line draws itself from left to right, once.
+function drawSketches(gsap: Gsap) {
+  gsap.utils.toArray<SVGGElement>(".sketch-line").forEach((line) => {
+    gsap.fromTo(
+      line,
+      { clipPath: "inset(0% 100% 0% 0%)" },
+      {
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 1.6,
+        ease: "power2.inOut",
+        scrollTrigger: { trigger: line.closest("svg"), start: "top 85%", once: true },
+      },
+    );
+  });
 }
 
 function followCursor(gsap: Gsap) {

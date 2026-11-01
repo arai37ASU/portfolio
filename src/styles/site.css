@@ -520,6 +520,60 @@
   gap: 0.75rem;
 }
 
+/* A planned project: an unlabelled sketch, drawn so it can't be mistaken for real results */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--champagne);
+}
+
+.status::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+}
+
+.upcoming {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  align-items: center;
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--hair);
+  padding-top: 1.75rem;
+}
+
+.upcoming-title {
+  grid-column: 1 / 7;
+  display: grid;
+  gap: 0.875rem;
+  justify-items: start;
+}
+
+.upcoming-sketch {
+  grid-column: 7 / 13;
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--champagne);
+}
+
+.sketch-note {
+  margin-top: 0.625rem;
+  color: var(--rose-lift);
+}
+
+.case-sketch {
+  max-width: 46rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
 .studies {
   margin-top: clamp(3.5rem, 7vw, 6rem);
   border-top: 1px solid var(--hair);
@@ -669,13 +723,16 @@
   align-content: start;
 }
 
-.beyond-piece:first-child {
-  grid-column: 1 / 6;
+.beyond-piece {
+  grid-column: span 4;
 }
 
-.beyond-piece:last-child {
-  grid-column: 7 / 13;
+.beyond-piece:nth-child(2) {
   margin-top: clamp(2rem, 6vw, 5.5rem);
+}
+
+.beyond-piece:nth-child(3) {
+  margin-top: clamp(1rem, 3vw, 2.75rem);
 }
 
 .beyond-piece h3 {
@@ -724,7 +781,7 @@
 .empty-plate-word {
   color: var(--champagne);
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   font-style: italic;
   line-height: 1;
 }
@@ -1025,10 +1082,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .beyond-piece:first-child,
-  .beyond-piece:last-child {
+  .beyond-piece,
+  .beyond-piece:nth-child(2),
+  .beyond-piece:nth-child(3) {
     grid-column: 1 / -1;
     margin-top: 0;
+  }
+
+  .upcoming {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .upcoming-title,
+  .upcoming-sketch {
+    grid-column: 1;
   }
 
   .file-second-title,

@@ -27,7 +27,6 @@ export const evidence: Entry[] = [
   { term: "scikit-learn", where: "the OpsPilot model pipeline", href: code("src/opspilot/modeling") },
   { term: "ServiceNow", where: "request coordination at ASU", href: "/#record" },
   { term: "SQL analysis", where: "nine business questions", href: code("sql/analysis") },
-  { term: "Tableau", where: "dashboards for the COVID-19 study", href: "/work/covid-analysis/" },
   { term: "Tailwind CSS", where: "this site", href: "/#contact" },
   { term: "TypeScript", where: "this site", href: "/#contact" },
   { term: "Workday", where: "purchasing and reporting at ASU", href: "/#record" },

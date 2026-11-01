@@ -12,17 +12,26 @@ export const involvement = [
 
 // To add a photo: put the file in public/images, then replace null with
 // { src: "/images/your-photo.jpg", alt: "What the photo shows", width: 1200, height: 1500 }
-export const interests: { title: string; text: string; ratio: string; image: ProjectImage | null }[] = [
+export const interests: { title: string; plate: string; text: string; ratio: string; image: ProjectImage | null }[] = [
   {
     title: "Painting",
+    plate: "Painting",
     text: "Painting is how I make something with no brief and no tests. It's the part of my week that's only about colour.",
     ratio: "4 / 5",
     image: null,
   },
   {
     title: "Traveling",
+    plate: "Traveling",
     text: "I like arriving somewhere new, and learning how a place and its people work.",
     ratio: "4 / 3",
+    image: null,
+  },
+  {
+    title: "Volunteering & Community Service",
+    plate: "Volunteering",
+    text: "I like giving my time close to home, from Pitchfork Pantry to helping new students find their way around ASU.",
+    ratio: "1 / 1",
     image: null,
   },
 ];

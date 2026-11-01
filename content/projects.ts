@@ -19,11 +19,12 @@ export type Project = {
   decisions: { title: string; body: string }[];
   // Each result is a claim with the conditions that make it true, shown by Show the work.
   results: { claim: string; detail: string; note: string }[];
-  limits: Filled;
+  limits: Filled | null;
   links: { label: string; href: string }[];
   cover?: ProjectImage;
   needsScreens?: boolean; // shows a marker where screens should go
   study?: boolean; // a smaller data study, listed apart from the main case files
+  upcoming?: boolean; // planned, not built: no results, screenshots or links until it exists
   gallery: (ProjectImage & { caption: string })[];
 };
 
@@ -152,38 +153,26 @@ export const projects: Project[] = [
     gallery: [],
   },
   {
-    slug: "covid-analysis",
-    name: "COVID-19",
-    accent: "in numbers",
-    tag: "Data study",
-    study: true,
-    summary: "Exploring global cases, deaths and vaccination progress in SQL, then building Tableau dashboards on the results.",
+    slug: "data-visualization-dashboard",
+    name: "Interactive Data Visualization",
+    accent: "Dashboard",
+    tag: "In development",
+    upcoming: true,
+    summary: "A planned interactive dashboard for exploring data, telling a clear visual story and finding insights people can act on.",
     label: [
-      { term: "Medium", value: "SQL (joins, CTEs, aggregations, window functions), Tableau" },
-      { term: "Dimensions", value: "Global, country-level data across linked tables" },
-      { term: "Provenance", value: "Public COVID-19 case, death and vaccination data" },
-      { term: "Status", value: "Complete, with queries on GitHub" },
+      { term: "Focus", value: "Data exploration, visual storytelling, actionable insights" },
+      { term: "Dataset", value: "To be chosen" },
+      { term: "Medium", value: "To be chosen when the build starts" },
+      { term: "Status", value: "In development" },
     ],
     problem:
-      "In a public health crisis, decision-makers need to see how infection and death rates differ between countries, which regions were hit hardest, and how vaccination changed the picture.",
+      "A static chart answers one question. I want to build something that lets people ask their own, then follow the data to a conclusion they can use.",
     approach:
-      "I aggregated cases and deaths at global and country level, calculated infection rates and death percentages relative to population, tracked vaccination over time, and created views designed to feed Tableau dashboards.",
+      "The work will center on three things: exploring the data freely, telling a clear story with it, and ending on insights someone could act on. The dataset, features and tools come next.",
     decisions: [],
-    results: [
-      {
-        claim: "Impact looked different per person",
-        detail: ". Adjusting for population changed how regions compared with one another.",
-        note: "From the project's written findings.",
-      },
-      {
-        claim: "Some countries were hit far harder",
-        detail: " than others, with disproportionately high infection or death rates.",
-        note: "From the project's written findings.",
-      },
-    ],
-    limits:
-      "This is exploratory work on aggregated public data. It shows how the trends moved, and it doesn't establish why.",
-    links: [{ label: "Code", href: `${github}/COVID-Analysis` }],
+    results: [],
+    limits: null,
+    links: [],
     gallery: [],
   },
   {

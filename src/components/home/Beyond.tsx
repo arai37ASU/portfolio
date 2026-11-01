@@ -13,10 +13,10 @@ export function Beyond() {
           {interests.map((interest) => (
             <article key={interest.title} className="beyond-piece">
               {interest.image ? (
-                <Plate image={interest.image} sizes="(min-width: 54rem) 46vw, 100vw" />
+                <Plate image={interest.image} sizes="(min-width: 54rem) 32vw, 100vw" />
               ) : (
                 <div className="empty-plate" style={{ aspectRatio: interest.ratio }} aria-hidden="true">
-                  <span className="empty-plate-word">{interest.title}</span>
+                  <span className="empty-plate-word">{interest.plate}</span>
                   <span className="empty-plate-note data">Photograph to come</span>
                 </div>
               )}
