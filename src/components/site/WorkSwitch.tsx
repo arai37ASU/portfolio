@@ -1,17 +1,32 @@
 "use client";
 
-import { setPreference, usePreference } from "@/lib/preferences";
+import { useSyncExternalStore } from "react";
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributeFilter: ["data-work"] });
+  return () => observer.disconnect();
+}
 
 export function WorkSwitch() {
-  const on = usePreference("work", "off") === "on";
+  const on = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.dataset.work === "on",
+    () => false,
+  );
+
+  function toggle() {
+    const next = on ? "off" : "on";
+    document.documentElement.dataset.work = next;
+    try {
+      localStorage.setItem("work", next);
+    } catch {
+      // Private windows can refuse storage. The choice still applies to this visit.
+    }
+  }
 
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={() => setPreference("work", on ? "off" : "on")}
-      className="t-data cursor-pointer border border-pencil px-2.5 py-1.5 font-medium text-pencil aria-pressed:bg-pencil aria-pressed:text-paper"
-    >
+    <button type="button" aria-pressed={on} onClick={toggle} className="work-switch">
       Show the work
     </button>
   );

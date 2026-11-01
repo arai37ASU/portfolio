@@ -1,33 +1,18 @@
-/* Two themes: Proof, a cool sheet of paper, and Cyanotype, where the paper itself turns blue.
-   --pencil is for text. --mark is paler, fails contrast as text, and is only used for strokes. */
+/* One committed look: a clothbound book. Burgundy boards, wine endpapers, a few ivory leaves.
+   Champagne and rose fail contrast on cream, so the leaves use rubric and plum instead. */
 :root {
-  --paper: #edf0ec;
-  --ink: #16202b;
-  --graphite: #57626d;
-  --pencil: #1d57a8;
-  --mark: #7fb2d9;
-  --rule: #c9d0cc;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="proof"]) {
-    --paper: #0f2a47;
-    --ink: #e6edf2;
-    --graphite: #a5b6c6;
-    --pencil: #a9d3f2;
-    --mark: #6fa8d6;
-    --rule: #2c4a69;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="cyanotype"] {
-  --paper: #0f2a47;
-  --ink: #e6edf2;
-  --graphite: #a5b6c6;
-  --pencil: #a9d3f2;
-  --mark: #6fa8d6;
-  --rule: #2c4a69;
+  --burgundy: #4a1025;
+  --wine: #2b0b18;
+  --ivory: #f5ede3;
+  --champagne: #d6bfa6;
+  --rose: #b98291;
+  --rose-lift: #cfa0ad; /* rose, lightened for small text on burgundy */
+  --cream: #faf6f0;
+  --rubric: #8a2a44;
+  --plum: #6e4a55;
+  --hair: rgb(214 191 166 / 34%);
+  --hair-dark: rgb(74 16 37 / 20%);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .86 0 0 0 0 .78 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme: dark;
 }

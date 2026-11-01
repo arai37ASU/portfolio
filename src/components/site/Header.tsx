@@ -1,33 +1,55 @@
-import { site } from "@content/site";
-import { ThemeSwitch } from "./ThemeSwitch";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { WorkSwitch } from "./WorkSwitch";
 
 const sections = [
-  { href: "#work", label: "Work" },
-  { href: "#record", label: "Record" },
-  { href: "#index", label: "Index" },
-  { href: "#notebook", label: "Notebook" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#record", label: "Record" },
+  { href: "/#community", label: "Community" },
+  { href: "/evidence/", label: "Evidence" },
+  { href: "/notebook/", label: "Notebook" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
+  const nav = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const home = pathname === "/";
+
+  useEffect(() => {
+    function place() {
+      const bar = nav.current;
+      if (!bar) return;
+      bar.toggleAttribute("data-small", scrollY > 90);
+      const overLeaf = Array.from(document.querySelectorAll('[data-surface="leaf"]')).some((leaf) => {
+        const box = leaf.getBoundingClientRect();
+        return box.top < 40 && box.bottom > 40;
+      });
+      bar.toggleAttribute("data-on-leaf", overLeaf);
+    }
+
+    addEventListener("scroll", place, { passive: true });
+    place();
+    return () => removeEventListener("scroll", place);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-10 border-b border-rule bg-paper">
-      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:px-12">
-        <a href="#main" className="no-underline">
-          {site.name}
+    <header ref={nav} className={home ? "nav nav-home" : "nav"}>
+      <div className="frame nav-row">
+        <a href="/" className="nav-name plain">
+          Anshika Rai
         </a>
-        <nav aria-label="Sections" className="t-data hidden gap-6 lg:flex">
+        <nav aria-label="Sections" className="nav-links data">
           {sections.map((section) => (
-            <a key={section.href} href={section.href} className="no-underline hover:underline">
+            <a key={section.href} href={section.href}>
               {section.label}
             </a>
           ))}
         </nav>
-        <div className="flex gap-2">
-          <WorkSwitch />
-          <ThemeSwitch />
-        </div>
+        {/* Only case studies carry notes, so the switch would do nothing anywhere else. */}
+        {pathname.startsWith("/work/") ? <WorkSwitch /> : <span aria-hidden="true" />}
       </div>
     </header>
   );

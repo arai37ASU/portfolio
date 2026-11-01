@@ -1,6 +1,6 @@
 # Portfolio
 
-Anshika Rai's personal site. It reads like a manuscript under review: a clean text, with a Show the work switch that reveals the sources and caveats in the margin.
+Anshika Rai's personal site, designed as a clothbound book: burgundy boards, wine endpapers and a few ivory leaves. A Show the work switch reveals the sources and caveats behind each claim.
 
 ## Run it
 
@@ -15,6 +15,10 @@ The site runs at http://localhost:3100. `npm run build` writes static files to `
 
 ## Update the content
 
-Words and links live in `content/`, separate from the layout in `src/`.
+Words and links live in `content/`, separate from the layout in `src/`. To add a project, add an entry to `content/projects.ts`. Its case study page is built automatically.
 
-Anything not yet supplied is written as `{ pending: "what's needed" }` and shows on the page in brackets. Search for `pending:` in `content/` and `src/components/home/` to see what's left before launch.
+Anything not yet supplied is written as `{ pending: "what's needed" }` and shows on the page in brackets. Search for `pending:` in `content/` to see what's left before launch.
+
+## Motion
+
+All animation lives in `src/lib/motion.ts` and runs after the page is complete. With reduced motion turned on, GSAP and Lenis are never downloaded. Page transitions use the browser's View Transitions, set in `src/app/globals.css`.

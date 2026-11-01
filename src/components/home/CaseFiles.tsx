@@ -1,62 +1,62 @@
-import Image from "next/image";
-import { opspilot, opspilotLinks } from "@content/projects";
-import { Claim, Note, Passage } from "@/components/prose/Prose";
-import { Section } from "@/components/prose/Section";
+import { planned, projects } from "@content/projects";
+import { Field } from "@/components/prose/Field";
+import { Plate } from "@/components/project/Plate";
+import { ProjectTitle } from "@/components/project/ProjectTitle";
 import { WallLabel } from "@/components/project/WallLabel";
 
 export function CaseFiles() {
-  return (
-    <Section id="work" label="Case files" title="Selected work">
-      <article className="grid gap-6">
-        <h3 className="text-2xl">{opspilot.name}</h3>
-        <Passage>
-          <WallLabel project={opspilot} />
-          <Image
-            src="/images/opspilot-simulator.jpg"
-            alt="The OpsPilot risk simulator: a ticket's 98% chance of missing its deadline, the reasons, and its risk across the day."
-            width={1440}
-            height={1320}
-            sizes="(min-width: 64rem) 50vw, 100vw"
-            className="h-auto w-full border border-rule"
-          />
-        </Passage>
-        <Passage
-          notes={
-            <>
-              <Note>Scored once, after the model and threshold were chosen on validation folds.</Note>
-              <Note>95% interval 0.661 to 0.699. A rule using the issue type&apos;s recent breach rate reached 0.313.</Note>
-              <Note>So these figures show the method recovers simulated patterns. They say nothing about a real desk.</Note>
-            </>
-          }
-        >
-          <p>
-            OpsPilot predicts, the moment a service ticket is created, whether it will miss its deadline, so a lead can
-            step in early. On <Claim>11,747 held-out tickets</Claim> it reached an{" "}
-            <Claim>average precision of 0.680</Claim>, against 0.157 for no information.{" "}
-            <Claim>The tickets are synthetic.</Claim>
-          </p>
-        </Passage>
-        <Passage
-          notes={<Note numbered={false}>From the model card&apos;s own results and out-of-scope list.</Note>}
-        >
-          <p>
-            <strong className="font-medium">Where it stops working.</strong> At its threshold the model flagged 1,189
-            tickets. 848 of them breached, and it missed 995 others that did. It&apos;s a prompt to look at a ticket, and
-            it shouldn&apos;t be used to judge a team or an agent.
-          </p>
-          <p className="t-data flex flex-wrap gap-x-5 gap-y-1">
-            <a href={opspilotLinks.code}>Code</a>
-            <a href={opspilotLinks.modelCard}>Model card</a>
-          </p>
-        </Passage>
-      </article>
+  const [lead, ...others] = projects.filter((project) => !project.study);
+  const studies = projects.filter((project) => project.study);
 
-      <article className="grid gap-3 border-t border-rule pt-6">
-        <h3 className="text-2xl">QuantStream Intelligence</h3>
-        <Passage>
-          <p>Market-data anomaly detection, using Spark and Kafka on a live feed. Planned, and not started yet.</p>
-        </Passage>
-      </article>
-    </Section>
+  return (
+    <section id="work" aria-label="Selected work" className="surface-burgundy band">
+      <div className="frame">
+        <p className="tag data mb-5">{lead.tag}</p>
+        <h2 className="title-xl">
+          <a href={`/work/${lead.slug}/`} className="plain"><ProjectTitle project={lead} /></a>
+        </h2>
+        {lead.cover && (
+          <a href={`/work/${lead.slug}/`} className="plain block" data-cursor="Read" aria-label={`Read the ${lead.name} case file`}>
+            <Plate image={lead.cover} sizes="(min-width: 54rem) 70vw, 100vw" className="file-plate" slug={lead.slug} />
+          </a>
+        )}
+        <article className="sheet" data-sheet="">
+          <WallLabel project={lead} />
+          <div className="beat"><h4>The problem</h4><p><Field value={lead.problem} /></p></div>
+          <div className="beat"><h4>The result</h4><p>{lead.results[0].claim}{lead.results[0].detail}</p></div>
+          <div className="beat"><h4>Where it stops</h4><p>It flagged 1,189 tickets and 848 breached, but it missed 995 others. And the data is synthetic.</p></div>
+          <div className="links data">
+            <a href={`/work/${lead.slug}/`}>Read the case file</a>
+            {lead.links.map((link) => (
+              <a key={link.href} href={link.href}>{link.label}</a>
+            ))}
+          </div>
+        </article>
+
+        {others.map((project) => (
+          <article key={project.slug} className="file-second">
+            <h2 className="title-lg file-second-title">
+              <a href={`/work/${project.slug}/`} className="plain" data-cursor="Read"><ProjectTitle project={project} /></a>
+            </h2>
+            <div className="file-second-tale">
+              <p className="tag data">{project.tag}</p>
+              <p>{project.summary}</p>
+              <p className="data"><a href={`/work/${project.slug}/`}>Read the case file</a></p>
+            </div>
+          </article>
+        ))}
+
+        <div className="studies">
+          {studies.map((study) => (
+            <a key={study.slug} href={`/work/${study.slug}/`} className="study plain" data-reveal="">
+              <span className="study-name">{study.name} {study.accent}</span>
+              <span>{study.summary}</span>
+            </a>
+          ))}
+        </div>
+
+        <p className="tag data mt-9">Next in the series: {planned}. Planned, not started.</p>
+      </div>
+    </section>
   );
 }

@@ -1,0 +1,63 @@
+import Image from "next/image";
+import { site } from "@content/site";
+import { Field } from "@/components/prose/Field";
+import { Fillet } from "./Fillet";
+
+// The last word is set in italic, like the rest of the site's display type.
+function Name() {
+  const words = site.name.split(" ");
+
+  return (
+    <h1 className="name">
+      <span className="sr-only">{site.name}</span>
+      {words.map((word, wordIndex) => {
+        const letters = word.split("").map((letter, index) => (
+          <span key={index} className="letter">{letter}</span>
+        ));
+        return (
+          <span key={word} aria-hidden="true">
+            <span className="word">{wordIndex === words.length - 1 ? <i>{letters}</i> : letters}</span>{" "}
+          </span>
+        );
+      })}
+    </h1>
+  );
+}
+
+export function Cover() {
+  return (
+    <section aria-label="Introduction" className="cover surface-burgundy">
+      <Fillet />
+      <div className="frame hero">
+        <div className="hero-head">
+          <p className="tag data hero-fade">{site.degree}</p>
+          <Name />
+        </div>
+
+        <div className="hero-portrait-wrap">
+          <div className="hero-portrait">
+            <Image
+              src={site.portrait.src}
+              alt={site.portrait.alt}
+              width={site.portrait.width}
+              height={site.portrait.height}
+              sizes="(min-width: 54rem) 46vw, 90vw"
+              priority
+            />
+          </div>
+        </div>
+
+        <div className="hero-body">
+          <p className="hero-lede hero-fade">{site.lede}</p>
+          <p className="hero-fade">{site.personal}</p>
+          <p className="hero-open data hero-fade">{site.openTo}</p>
+          <p className="hero-links data hero-fade">
+            <a href="#work">Read the work</a>
+            <a href="#contact">Get in touch</a>
+            <Field value={site.resume} />
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,149 +1,59 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/site.css" layer(components);
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-pencil: var(--pencil);
-  --color-mark: var(--mark);
-  --color-rule: var(--rule);
+  --color-wine: var(--wine);
+  --font-display: var(--font-bodoni), Didot, "Times New Roman", serif;
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 }
 
-html {
-  scroll-padding-top: 5rem;
-}
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: 1.1875rem;
-  line-height: 1.5;
-  counter-reset: claim note;
-  transition: background-color 300ms, color 300ms;
-}
-
-:focus-visible {
-  outline: 2px solid var(--pencil);
-  outline-offset: 3px;
-}
-
-/* In the base layer, so utilities like no-underline can override it. */
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--burgundy);
+    color: var(--ivory);
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    line-height: 1.52;
+    overflow-x: clip;
+    counter-reset: claim note;
+  }
+
   a {
-    text-decoration: underline 1px var(--mark);
-    text-underline-offset: 0.2em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 350ms var(--ease-out);
   }
 
   a:hover {
-    color: var(--pencil);
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+  }
+
+  [data-surface="leaf"] :focus-visible {
+    outline-color: var(--rubric);
   }
 }
 
-/* Type scale */
-.t-display {
-  font-size: clamp(2.125rem, 1.3rem + 3.6vw, 4.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.t-heading {
-  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-.t-data {
-  font-family: var(--font-mono);
-  font-size: 0.78125rem;
-  line-height: 1.5;
-}
-
-/* The editor's layer. Without JavaScript data-work is never set, so everything stays visible. */
-.claim {
-  background: none;
-  color: inherit;
-  text-decoration: underline 2px var(--mark);
-  text-underline-offset: 0.2em;
-  transition: text-decoration-color 200ms;
-}
-
-.claim::after {
-  counter-increment: claim;
-  content: counter(claim);
-  padding-left: 0.15em;
-  color: var(--pencil);
-  font-family: var(--font-mono);
-  font-size: 0.6em;
-  font-weight: 500;
-  vertical-align: super;
-  line-height: 0;
-  transition: opacity 200ms;
-}
-
-.note {
-  color: var(--pencil);
-  font-size: 0.96875rem;
-  font-style: italic;
-  line-height: 1.38;
-  transition: opacity 200ms, translate 200ms;
-}
-
-.note[data-numbered]::before {
-  counter-increment: note;
-  content: counter(note);
-  padding-right: 0.4em;
-  font-family: var(--font-mono);
-  font-size: 0.72em;
-  font-style: normal;
-  font-weight: 500;
-}
-
-[data-work="off"] .claim {
-  text-decoration-color: transparent;
-}
-
-[data-work="off"] .claim::after {
-  opacity: 0;
-}
-
-/* Hidden notes stay in the reading order, so screen readers always get them. */
-[data-work="off"] .note:not(:focus-within) {
-  opacity: 0;
-  translate: 6px 0;
-}
-
-@media (width < 64rem) {
-  [data-work="off"] .note:not(:focus-within) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+/* Cross-fades between pages, with project titles and images carried across. No library needed. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
-}
 
-/* A background stroke, because text-decoration can't be drawn on. It runs across wrapped lines in order. */
-.strike {
-  background-image: linear-gradient(var(--pencil), var(--pencil));
-  background-position: 0 58%;
-  background-repeat: no-repeat;
-  background-size: 100% 2px;
-  text-decoration: none;
-  animation: strike-draw 640ms ease-out 700ms backwards;
-}
-
-@keyframes strike-draw {
-  from {
-    background-size: 0 2px;
+  ::view-transition-group(*) {
+    animation-duration: 550ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 

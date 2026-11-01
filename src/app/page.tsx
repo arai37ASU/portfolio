@@ -1,23 +1,21 @@
-import { AuthorsNote } from "@/components/home/AuthorsNote";
+import { Beyond } from "@/components/home/Beyond";
 import { CaseFiles } from "@/components/home/CaseFiles";
-import { Colophon } from "@/components/home/Colophon";
-import { EvidenceIndex } from "@/components/home/EvidenceIndex";
-import { Marginalia } from "@/components/home/Marginalia";
-import { OpenNotebook } from "@/components/home/OpenNotebook";
-import { Opening } from "@/components/home/Opening";
+import { Close } from "@/components/home/Close";
+import { Community } from "@/components/home/Community";
+import { Cover } from "@/components/home/Cover";
+import { Statement } from "@/components/home/Statement";
 import { WorkingRecord } from "@/components/home/WorkingRecord";
 
 export default function HomePage() {
   return (
-    <main id="main" className="mx-auto grid max-w-[90rem] gap-24 px-5 pb-16 pt-12 sm:px-8 lg:gap-36 lg:px-12 lg:pt-20">
-      <Opening />
-      <AuthorsNote />
+    <>
+      <Cover />
+      <Statement />
       <CaseFiles />
       <WorkingRecord />
-      <EvidenceIndex />
-      <OpenNotebook />
-      <Marginalia />
-      <Colophon />
-    </main>
+      <Community />
+      <Beyond />
+      <Close />
+    </>
   );
 }
