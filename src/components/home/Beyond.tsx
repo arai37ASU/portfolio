@@ -1,5 +1,4 @@
-import { painting, travel } from "@content/community";
-import { Field } from "@/components/prose/Field";
+import { interests } from "@content/community";
 import { Rise } from "@/components/prose/Prose";
 import { Plate } from "@/components/project/Plate";
 
@@ -11,18 +10,20 @@ export function Beyond() {
           <Rise>Away from the <i>keyboard</i></Rise>
         </h2>
         <div className="beyond">
-          <article className="beyond-piece">
-            <div className="mat">
-              <p className="plate-empty"><Field value={painting.image} /></p>
-            </div>
-            <h3>Painting</h3>
-            <p>{painting.text}</p>
-          </article>
-          <article className="beyond-piece">
-            <Plate image={travel.image} sizes="(min-width: 54rem) 55vw, 100vw" />
-            <h3>Traveling</h3>
-            <p>{travel.text}</p>
-          </article>
+          {interests.map((interest) => (
+            <article key={interest.title} className="beyond-piece">
+              {interest.image ? (
+                <Plate image={interest.image} sizes="(min-width: 54rem) 46vw, 100vw" />
+              ) : (
+                <div className="empty-plate" style={{ aspectRatio: interest.ratio }} aria-hidden="true">
+                  <span className="empty-plate-word">{interest.title}</span>
+                  <span className="empty-plate-note data">Photograph to come</span>
+                </div>
+              )}
+              <h3>{interest.title}</h3>
+              <p>{interest.text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

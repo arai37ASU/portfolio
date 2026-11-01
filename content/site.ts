@@ -4,16 +4,14 @@ export const site = {
   name: "Anshika Rai",
   description:
     "Anshika Rai is a Computer Science master's student at Arizona State University who builds software and machine learning systems.",
-  degree: "M.S. Computer Science, Arizona State University",
-  lede: "I build software and machine learning systems. At ASU, I also lead administrative and technical operations for Engineering Technical Services.",
-  personal:
-    "My favourite problems are practical ones, like working out which support ticket needs attention first. Away from the keyboard, I paint and travel.",
+  intro: "I'm a Computer Science graduate student at Arizona State, working across AI, data science and software.",
+  aside: "I'm happiest with a messy real-world problem and a dataset to argue with.",
   openTo: "Open to software engineering and ML roles",
   portrait: {
     src: "/images/anshika-portrait.jpg",
-    alt: "Anshika Rai, in glasses and a striped shirt, smiling beside a window overlooking the sea.",
-    width: 944,
-    height: 1180,
+    alt: "Portrait of Anshika Rai, smiling, in glasses, a black blazer and a burgundy top.",
+    width: 1140,
+    height: 1426,
   },
   linkedin: "https://www.linkedin.com/in/anshika-rai/",
   github: "https://github.com/arai37ASU",

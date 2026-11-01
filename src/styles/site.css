@@ -222,42 +222,57 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: 1fr auto auto 1fr;
   column-gap: 1.5rem;
-  min-height: calc(100svh - 6.5rem);
+  min-height: calc(100svh - 9rem);
+  padding-bottom: 2.5rem;
 }
 
 .hero-head {
-  grid-column: 1 / 7;
+  grid-column: 1 / 8;
   grid-row: 2;
 }
 
 .hero-body {
-  grid-column: 1 / 7;
+  grid-column: 1 / 8;
   grid-row: 3;
   display: grid;
   gap: 1rem;
-  max-width: 34rem;
-  padding-top: 1.25rem;
+  max-width: 35rem;
+  padding-top: 1.5rem;
 }
 
-.hero-portrait-wrap {
+/* The portrait is a miniature set in an arched niche, as in an illuminated manuscript. */
+.niche {
   position: relative;
-  grid-column: 7 / 13;
+  grid-column: 9 / 13;
   grid-row: 1 / 5;
-  align-self: end;
-  margin-bottom: -5.5rem;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 18rem);
+  padding: 0.625rem;
 }
 
-/* A second gilt rule, set off behind the portrait */
-.hero-portrait-wrap::before {
+.niche::before {
   content: "";
   position: absolute;
-  inset: -0.875rem 0.875rem 0.875rem -0.875rem;
-  border: 1px solid var(--hair);
+  inset: 0;
+  border: 1px solid var(--champagne);
+  border-radius: 999px 999px 0 0;
+  opacity: 0.6;
+}
+
+.niche::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.625rem -0.625rem;
+  height: 1px;
+  background: var(--champagne);
+  opacity: 0.6;
 }
 
 .hero-portrait {
   position: relative;
   overflow: hidden;
+  border-radius: 999px 999px 0 0;
   background: var(--wine);
 }
 
@@ -266,9 +281,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
-  max-height: calc(100svh - 2rem);
   object-fit: cover;
-  object-position: 50% 30%;
 }
 
 .hero-open {
@@ -299,10 +312,17 @@
 }
 
 .hero-lede {
-  font-size: clamp(1.4375rem, 2.3vw, 1.875rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
   font-weight: 300;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
+}
+
+.hero-lede em {
+  color: var(--champagne);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .hero-links {
@@ -316,7 +336,7 @@
 /* Held back only until the opening plays. A timer in the head removes this if scripts never run. */
 [data-arrive] .cover .letter,
 [data-arrive] .cover .hero-fade,
-[data-arrive] .cover .hero-portrait,
+[data-arrive] .cover .niche,
 [data-arrive] .cover .fillet {
   visibility: hidden;
 }
@@ -334,11 +354,6 @@
   color: var(--champagne);
   font-family: var(--font-display);
   font-weight: 400;
-}
-
-/* Leaves room for the portrait running down from the cover. */
-.statement-band {
-  padding-top: clamp(8rem, 13vw, 11rem);
 }
 
 /* Margin notes, in the voice of an editor */
@@ -655,11 +670,11 @@
 }
 
 .beyond-piece:first-child {
-  grid-column: 1 / 5;
+  grid-column: 1 / 6;
 }
 
 .beyond-piece:last-child {
-  grid-column: 7 / 12;
+  grid-column: 7 / 13;
   margin-top: clamp(2rem, 6vw, 5.5rem);
 }
 
@@ -680,15 +695,42 @@
   scale: 1.03;
 }
 
-.mat {
-  border: 1px solid var(--hair-dark);
-  background: var(--ivory);
-  padding: clamp(1rem, 2.4vw, 1.75rem);
+/* An empty plate, waiting for a photograph. Burgundy cloth inside a gilt rule. */
+.empty-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  background: var(--burgundy) var(--cloth);
+  color: var(--ivory);
+  padding: 2rem;
+  text-align: center;
 }
 
-.mat .plate-empty {
-  aspect-ratio: 4 / 5;
-  border-color: var(--hair-dark);
+.empty-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0.875rem;
+  border: 1px solid var(--hair);
+  transition: inset 500ms var(--ease-out), border-color 500ms;
+}
+
+.beyond-piece:hover .empty-plate::before {
+  inset: 0.5rem;
+  border-color: var(--champagne);
+}
+
+.empty-plate-word {
+  color: var(--champagne);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-style: italic;
+  line-height: 1;
+}
+
+.empty-plate-note {
+  color: var(--rose-lift);
 }
 
 /* Close */
@@ -959,28 +1001,24 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     min-height: 0;
-    padding-bottom: 2.5rem;
   }
 
   .hero-head,
   .hero-body,
-  .hero-portrait-wrap {
+  .niche {
     grid-column: 1;
     grid-row: auto;
   }
 
-  .hero-portrait-wrap {
-    width: min(100% - 0.875rem, 26rem);
-    margin: 1.75rem 0 0 0.875rem;
+  .niche {
+    justify-self: end;
+    width: min(58%, 14rem);
+    margin-top: 1.5rem;
   }
 
   .hero-body {
     max-width: none;
     padding-top: 1.75rem;
-  }
-
-  .statement-band {
-    padding-top: clamp(4.5rem, 9vw, 8.5rem);
   }
 
   .study {

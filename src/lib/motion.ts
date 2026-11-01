@@ -55,7 +55,7 @@ function playArrival(gsap: Gsap) {
     .from(".cover .fillet i:nth-child(odd)", { scaleX: 0, transformOrigin: "left", duration: 1.1, ease: "power2.inOut" }, 0)
     .from(".cover .fillet i:nth-child(even)", { scaleY: 0, transformOrigin: "top", duration: 1.1, ease: "power2.inOut" }, 0)
     .from(".name .letter", { yPercent: 112, duration: 0.9, stagger: 0.028 }, 0.12)
-    .fromTo(".hero-portrait", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power3.inOut" }, 0.2)
+    .fromTo(".hero-portrait", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", clearProps: "clipPath", duration: 1.2, ease: "power3.inOut" }, 0.2)
     .from(".hero-portrait img", { scale: 1.1, duration: 1.6 }, 0.2)
     .from(".hero-fade", { autoAlpha: 0, y: 14, duration: 0.7, stagger: 0.12 }, 0.7);
 
@@ -146,9 +146,9 @@ function openPlates(gsap: Gsap) {
   });
 
   gsap.matchMedia().add("(min-width: 54rem)", () => {
-    if (document.querySelector(".hero-portrait")) {
-      gsap.to(".hero-portrait-wrap", {
-        y: -36,
+    if (document.querySelector(".niche")) {
+      gsap.to(".niche", {
+        y: -20,
         ease: "none",
         scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 0.6 },
       });

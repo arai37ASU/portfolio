@@ -1,4 +1,4 @@
-import type { Filled } from "./types";
+import type { ProjectImage } from "./projects";
 
 export const deansList = ["Fall 23", "Spring 24", "Spring 25", "Fall 25", "Spring 26"];
 
@@ -10,17 +10,19 @@ export const involvement = [
   { when: "Member", what: "Women in Computer Science at ASU, and Pitchfork Pantry" },
 ];
 
-export const painting: { text: string; image: Filled } = {
-  text: "Painting is how I make something with no brief and no tests. It's the part of my week that's only about colour.",
-  image: { pending: "a photo of one of your paintings" },
-};
-
-export const travel = {
-  text: "I like arriving somewhere new, and learning how a place and its people work.",
-  image: {
-    src: "/images/travel-coast.jpg",
-    alt: "The open sea under a bank of cloud, seen from a high window, with waves breaking near the shore.",
-    width: 624,
-    height: 580,
+// To add a photo: put the file in public/images, then replace null with
+// { src: "/images/your-photo.jpg", alt: "What the photo shows", width: 1200, height: 1500 }
+export const interests: { title: string; text: string; ratio: string; image: ProjectImage | null }[] = [
+  {
+    title: "Painting",
+    text: "Painting is how I make something with no brief and no tests. It's the part of my week that's only about colour.",
+    ratio: "4 / 5",
+    image: null,
   },
-};
+  {
+    title: "Traveling",
+    text: "I like arriving somewhere new, and learning how a place and its people work.",
+    ratio: "4 / 3",
+    image: null,
+  },
+];

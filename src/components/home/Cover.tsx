@@ -30,26 +30,26 @@ export function Cover() {
       <Fillet />
       <div className="frame hero">
         <div className="hero-head">
-          <p className="tag data hero-fade">{site.degree}</p>
           <Name />
         </div>
 
-        <div className="hero-portrait-wrap">
+        <div className="niche">
           <div className="hero-portrait">
             <Image
               src={site.portrait.src}
               alt={site.portrait.alt}
               width={site.portrait.width}
               height={site.portrait.height}
-              sizes="(min-width: 54rem) 46vw, 90vw"
+              sizes="(min-width: 54rem) 18rem, 14rem"
               priority
             />
           </div>
         </div>
 
         <div className="hero-body">
-          <p className="hero-lede hero-fade">{site.lede}</p>
-          <p className="hero-fade">{site.personal}</p>
+          <p className="hero-lede hero-fade">
+            {site.intro} <em>{site.aside}</em>
+          </p>
           <p className="hero-open data hero-fade">{site.openTo}</p>
           <p className="hero-links data hero-fade">
             <a href="#work">Read the work</a>

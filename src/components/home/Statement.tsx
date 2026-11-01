@@ -2,7 +2,7 @@ import { statement } from "@content/site";
 
 export function Statement() {
   return (
-    <section aria-label="What I do" className="surface-wine band statement-band">
+    <section aria-label="What I do" className="surface-wine band">
       <div className="frame">
         <p className="statement" data-lit="">
           {statement.map((part, index) =>
