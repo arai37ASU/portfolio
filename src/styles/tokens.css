@@ -1,0 +1,33 @@
+/* Two themes: Proof, a cool sheet of paper, and Cyanotype, where the paper itself turns blue.
+   --pencil is for text. --mark is paler, fails contrast as text, and is only used for strokes. */
+:root {
+  --paper: #edf0ec;
+  --ink: #16202b;
+  --graphite: #57626d;
+  --pencil: #1d57a8;
+  --mark: #7fb2d9;
+  --rule: #c9d0cc;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="proof"]) {
+    --paper: #0f2a47;
+    --ink: #e6edf2;
+    --graphite: #a5b6c6;
+    --pencil: #a9d3f2;
+    --mark: #6fa8d6;
+    --rule: #2c4a69;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="cyanotype"] {
+  --paper: #0f2a47;
+  --ink: #e6edf2;
+  --graphite: #a5b6c6;
+  --pencil: #a9d3f2;
+  --mark: #6fa8d6;
+  --rule: #2c4a69;
+  color-scheme: dark;
+}
