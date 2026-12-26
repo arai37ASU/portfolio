@@ -25,6 +25,7 @@ export async function startMotion() {
   openPlates(gsap);
   drawClosingRules(gsap);
   drawSketches(gsap);
+  drawUnderlines(gsap);
   if (finePointer) followCursor(gsap);
 }
 
@@ -154,19 +155,6 @@ function openPlates(gsap: Gsap) {
         scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 0.6 },
       });
     }
-
-    const sheet = document.querySelector("[data-sheet]");
-    if (!sheet) return;
-    gsap.fromTo(
-      sheet.previousElementSibling,
-      { y: 34 },
-      { y: -34, ease: "none", scrollTrigger: { trigger: sheet, start: "top bottom", end: "bottom top", scrub: 0.8 } },
-    );
-    gsap.fromTo(
-      sheet,
-      { y: 54 },
-      { y: 0, ease: "none", scrollTrigger: { trigger: sheet, start: "top bottom", end: "top 50%", scrub: 0.7 } },
-    );
   });
 }
 
@@ -188,6 +176,26 @@ function drawSketches(gsap: Gsap) {
         duration: 1.6,
         ease: "power2.inOut",
         scrollTrigger: { trigger: line.closest("svg"), start: "top 85%", once: true },
+      },
+    );
+  });
+}
+
+// Gilt underlines under the key phrases draw in one after another, once.
+function drawUnderlines(gsap: Gsap) {
+  gsap.utils.toArray<HTMLElement>(".interlude-line").forEach((line) => {
+    const marks = line.querySelectorAll(".hl");
+    if (!marks.length) return;
+    gsap.fromTo(
+      marks,
+      { backgroundSize: "0% 1px" },
+      {
+        backgroundSize: "100% 1px",
+        duration: 1.1,
+        ease: "power2.inOut",
+        stagger: 0.3,
+        delay: 0.35,
+        scrollTrigger: { trigger: line, start: "top 85%", once: true },
       },
     );
   });

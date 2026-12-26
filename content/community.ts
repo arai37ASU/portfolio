@@ -1,13 +1,11 @@
 import type { ProjectImage } from "./projects";
 
-export const deansList = ["Fall 23", "Spring 24", "Spring 25", "Fall 25", "Spring 26"];
-
-export const scholarship = "Fulton Schools Graduate Scholarship";
-
-export const involvement = [
-  { when: "Since December 2023", what: "Fulton Ambassador, guiding 50+ new and prospective students a year" },
-  { when: "Since February 2024", what: "General Member Board, Society of Women Engineers" },
-  { when: "Member", what: "Women in Computer Science at ASU, and Pitchfork Pantry" },
+// The bridge between the professional sections and "Away from the keyboard".
+// Each line is a list of pieces; marked pieces get a drawn underline.
+export const interlude: { text: string; mark?: boolean }[][] = [
+  [{ text: "Five semesters", mark: true }, { text: " on the Dean's List, and a " }, { text: "Fulton Schools Graduate Scholarship", mark: true }, { text: "." }],
+  [{ text: "Since 2024, a seat on the " }, { text: "General Member Board", mark: true }, { text: " of the Society of Women Engineers." }],
+  [{ text: "Since 2023, a " }, { text: "Fulton Ambassador", mark: true }, { text: " for the engineering school." }],
 ];
 
 // To add a photo: put the file in public/images, then replace null with

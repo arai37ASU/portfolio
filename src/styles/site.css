@@ -51,8 +51,7 @@
   line-height: 1.4;
 }
 
-.surface-leaf .pending,
-.sheet .pending {
+.surface-leaf .pending {
   color: var(--rubric);
 }
 
@@ -236,7 +235,7 @@
   grid-row: 3;
   display: grid;
   gap: 1rem;
-  max-width: 35rem;
+  max-width: 36rem;
   padding-top: 1.5rem;
 }
 
@@ -284,6 +283,13 @@
   object-fit: cover;
 }
 
+.hero-kicker {
+  margin-bottom: 0.875rem;
+  color: var(--champagne);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .hero-open {
   color: var(--champagne);
 }
@@ -312,10 +318,10 @@
 }
 
 .hero-lede {
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-size: clamp(1.3125rem, 2vw, 1.75rem);
   font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
 }
 
 .hero-lede em {
@@ -405,6 +411,7 @@
 
 [data-work="off"] .claim::after {
   opacity: 0;
+  position: absolute; /* so the hidden number leaves no gap before punctuation */
 }
 
 /* Hidden notes stay in the reading order, so screen readers always get them. */
@@ -435,29 +442,8 @@
   text-align: center;
 }
 
-.file-plate {
-  width: 74%;
-  margin: 2.125rem 0 0 8.3%;
-}
 
-.file-plate img {
-  aspect-ratio: 16 / 10.4;
-  object-fit: cover;
-  object-position: top;
-}
 
-.sheet {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  gap: 1.375rem;
-  width: min(66%, 47.5rem);
-  margin: clamp(-10.625rem, -12vw, -3.75rem) 0 0 auto;
-  background: var(--cream);
-  box-shadow: 0 30px 60px -28px rgb(20 3 10 / 70%);
-  color: var(--wine);
-  padding: clamp(1.5rem, 3.4vw, 2.875rem);
-}
 
 .label {
   display: grid;
@@ -474,25 +460,8 @@
   color: var(--rose-lift);
 }
 
-.sheet .label {
-  border-bottom: 1px solid var(--hair-dark);
-  padding-bottom: 1rem;
-}
 
-.beat {
-  display: grid;
-  grid-template-columns: 7.2em minmax(0, 1fr);
-  gap: 0.875rem;
-}
 
-.beat h4 {
-  color: var(--rubric);
-  font-family: var(--font-mono);
-  font-size: 0.78125rem;
-  font-weight: 500;
-  line-height: 1.4;
-  margin-top: 0.28em;
-}
 
 .links {
   display: flex;
@@ -500,27 +469,10 @@
   gap: 0.5rem 1.25rem;
 }
 
-.file-second {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: clamp(5rem, 10vw, 9.375rem);
-  border-top: 1px solid var(--hair);
-  padding-top: 1.75rem;
-}
 
-.file-second-title {
-  grid-column: 1 / 8;
-}
 
-.file-second-tale {
-  display: grid;
-  grid-column: 8 / 13;
-  align-content: end;
-  gap: 0.75rem;
-}
 
-/* A planned project: an unlabelled sketch, drawn so it can't be mistaken for real results */
+/* Status of unfinished work, and the unlabelled sketch for a planned project (it can't be read as real data) */
 .status {
   display: inline-flex;
   align-items: center;
@@ -536,26 +488,8 @@
   border-radius: 50%;
 }
 
-.upcoming {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.75rem 1.5rem;
-  align-items: center;
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-  border-top: 1px solid var(--hair);
-  padding-top: 1.75rem;
-}
 
-.upcoming-title {
-  grid-column: 1 / 7;
-  display: grid;
-  gap: 0.875rem;
-  justify-items: start;
-}
 
-.upcoming-sketch {
-  grid-column: 7 / 13;
-}
 
 .sketch {
   display: block;
@@ -574,140 +508,289 @@
   margin-top: clamp(2.5rem, 5vw, 4.5rem);
 }
 
-.studies {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
+
+
+
+
+/* Selected work: a numbered list. The title's link stretches over the whole row, and the row's own links sit above it. */
+.work-list {
   border-top: 1px solid var(--hair);
 }
 
-.study {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.25rem 1.5rem;
-  align-items: baseline;
-  background-image: none;
-  border-bottom: 1px solid var(--hair);
-  padding-block: 1.25rem;
-  transition: padding-left 400ms var(--ease-out), color 300ms;
-}
-
-.study:hover {
-  color: var(--champagne);
-  padding-left: 0.875rem;
-}
-
-.study-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
-  line-height: 1.1;
-}
-
-/* Working record */
-.rows {
-  border-top: 1px solid var(--hair-dark);
-}
-
-.row {
+.work-row {
   position: relative;
   display: grid;
-  grid-template-columns: 8.4em minmax(0, 5fr) minmax(0, 6fr);
-  gap: 0.375rem 1.375rem;
-  border-bottom: 1px solid var(--hair-dark);
-  padding-block: 1.0625rem;
-  transition: padding-left 400ms var(--ease-out);
+  grid-template-columns: 4.5rem minmax(0, 7fr) minmax(0, 4fr);
+  gap: 0.5rem 2rem;
+  align-items: start;
+  border-bottom: 1px solid var(--hair);
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.row::before {
+/* A gilt rule draws along the top of the row on hover */
+.work-row::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 50%;
+  top: -1px;
+  width: 0;
+  height: 1px;
+  background: var(--champagne);
+  transition: width 700ms var(--ease-out);
+}
+
+.work-row:hover::before,
+.work-row:focus-within::before {
+  width: 100%;
+}
+
+.work-num {
+  padding-top: 0.75em;
+  color: var(--rose-lift);
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms;
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-variation-settings: "opsz" 28;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* The shift goes on the text, not the heading: moving the heading would shrink the row-wide link to its size. */
+.work-open > span {
+  transition: translate 500ms var(--ease-out);
+}
+
+.work-title i {
+  color: var(--champagne);
+}
+
+.work-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.work-arrow {
+  display: inline-block;
+  margin-left: 0.625em;
+  color: var(--champagne);
+  opacity: 0;
+  translate: -0.4em 0;
+  transition: opacity 400ms, translate 500ms var(--ease-out);
+}
+
+.work-desc {
+  max-width: 36em;
+  margin-top: 0.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.work-meta {
+  display: grid;
+  justify-items: start;
+  gap: 0.625rem;
+  padding-top: 0.75em;
+}
+
+.work-kind {
+  color: var(--champagne);
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.125rem;
+}
+
+.work-links a {
+  position: relative;
+  z-index: 1;
+}
+
+.work-row:hover .work-num,
+.work-row:focus-within .work-num {
+  color: var(--champagne);
+}
+
+.work-row:hover .work-open > span,
+.work-row:focus-within .work-open > span {
+  translate: 0.5rem 0;
+}
+
+.work-row:hover .work-arrow,
+.work-row:focus-within .work-arrow {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: none) {
+  .work-arrow {
+    display: none;
+  }
+}
+
+/* Unfinished work is set back a step so it never reads as done */
+.work-row[data-planned] .work-title {
+  color: rgb(245 237 227 / 72%);
+}
+
+.work-row[data-planned] .work-title i {
+  color: rgb(214 191 166 / 78%);
+}
+
+/* Experience: a numbered timeline on the ivory leaf */
+.timeline {
+  border-top: 1px solid var(--hair-dark);
+}
+
+.exp {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 10.5rem minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0.375rem 1.5rem;
+  align-items: start;
+  border-bottom: 1px solid var(--hair-dark);
+  padding-block: 1.5rem;
+}
+
+/* A red rule draws along the top of the entry on hover, as on the project list */
+.exp::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
   width: 0;
   height: 1px;
   background: var(--rubric);
-  transition: width 400ms var(--ease-out);
+  transition: width 700ms var(--ease-out);
 }
 
-@media (hover: hover) {
-  .row:hover {
-    padding-left: 2.125rem;
-  }
-
-  .row:hover::before {
-    width: 1.375rem;
-  }
+.exp:hover::before {
+  width: 100%;
 }
 
-.row-date {
+.exp-num {
+  padding-top: 0.3em;
   color: var(--plum);
   font-variant-numeric: tabular-nums;
+  transition: color 300ms;
+}
+
+.exp:hover .exp-num {
+  color: var(--rubric);
+}
+
+.exp-when {
+  display: grid;
+  gap: 0.125rem;
   padding-top: 0.3em;
-}
-
-.row-title {
-  font-size: 1.3125rem;
-  line-height: 1.25;
-}
-
-.row-org {
-  display: block;
   color: var(--plum);
-  margin-top: 0.125rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.row-body {
-  font-size: 1.09375rem;
-  line-height: 1.42;
+.exp-now::before {
+  content: "";
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.4375rem;
+  border-radius: 50%;
+  background: var(--rubric);
+  vertical-align: 0.1em;
 }
 
-/* Community */
-.tally {
-  display: flex;
-  gap: clamp(0.625rem, 2vw, 1.375rem);
-  margin-bottom: 1.125rem;
+.exp-title {
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.25;
+  transition: translate 500ms var(--ease-out);
 }
 
-.tally li {
+.exp:hover .exp-title {
+  translate: 0.375rem 0;
+}
+
+.exp-org {
+  margin-top: 0.25rem;
+  color: var(--plum);
+}
+
+.exp-desc {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.timeline-head {
+  margin: clamp(3rem, 6vw, 4.5rem) 0 1rem;
+  color: var(--rubric);
+}
+
+/* Outside the job description: three lines stepping across the page, then a bridge into the personal section */
+.interlude {
   display: grid;
-  gap: 0.5rem;
+  gap: clamp(2rem, 4vw, 3.25rem);
 }
 
-.tally i {
-  display: block;
-  width: clamp(2.375rem, 7vw, 5.75rem);
-  height: clamp(3.625rem, 11vw, 8.5rem);
-  border: 1px solid var(--champagne);
-  transition: background-color 300ms;
+.interlude-lines {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.75rem);
 }
 
-.tally li:hover i {
-  background: var(--champagne);
+.interlude-line {
+  max-width: 24em;
+  font-size: clamp(1.625rem, 3.3vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
 }
 
-.tally span {
+.interlude-line:nth-child(2) {
+  margin-left: calc(100% / 12);
+}
+
+.interlude-line:nth-child(3) {
+  margin-left: calc(100% / 6);
+}
+
+/* Key phrases are underlined in gilt. The motion layer draws the line in; without it the line is simply there. */
+.hl {
   color: var(--champagne);
-  font-size: 0.71875rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(var(--champagne), var(--champagne)) 0 92% / 100% 1px no-repeat;
 }
 
-.split {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
-}
-
-.split > :first-child {
-  grid-column: 1 / 8;
-}
-
-.split > :last-child {
-  display: grid;
-  grid-column: 8 / 13;
-  align-content: start;
-  gap: 0.9375rem;
-}
-
-.who {
-  display: block;
+.interlude-next {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-top: 1px solid var(--hair);
+  padding-top: 1rem;
   color: var(--champagne);
+  transition: gap 400ms var(--ease-out);
+}
+
+.interlude-next:hover {
+  gap: 1rem;
+}
+
+.interlude-next span {
+  display: inline-block;
+  transition: translate 400ms var(--ease-out);
+}
+
+.interlude-next:hover span {
+  translate: 0 0.2rem;
 }
 
 /* Away from the keyboard: two pieces hung at different heights */
@@ -1078,8 +1161,18 @@
     padding-top: 1.75rem;
   }
 
-  .study {
-    grid-template-columns: minmax(0, 1fr);
+  .work-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.875rem 0.75rem;
+  }
+
+  .work-meta {
+    grid-column: 2;
+    padding-top: 0;
+  }
+
+  .work-num {
+    padding-top: 0.6em;
   }
 
   .beyond-piece,
@@ -1089,39 +1182,40 @@
     margin-top: 0;
   }
 
-  .upcoming {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .upcoming-title,
-  .upcoming-sketch {
-    grid-column: 1;
-  }
-
-  .file-second-title,
-  .file-second-tale,
-  .split > :first-child,
-  .split > :last-child,
   .case-two > :first-child,
   .case-two > :last-child {
     grid-column: 1 / -1;
   }
 
-  .file-plate,
   .gallery figure {
     width: 100%;
     margin-left: 0;
   }
 
-  .sheet {
-    width: 100%;
-    margin-top: 1.125rem;
+  .interlude-line:nth-child(2),
+  .interlude-line:nth-child(3) {
+    margin-left: 0;
   }
 
-  .beat,
+  .interlude-next {
+    justify-self: start;
+  }
+
+  .exp {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.5rem 0.75rem;
+  }
+
+  .exp > :not(.exp-num) {
+    grid-column: 2;
+  }
+
+  .exp-num {
+    grid-row: 1;
+  }
+
   .label,
   .entry,
-  .row,
   .result {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.125rem;

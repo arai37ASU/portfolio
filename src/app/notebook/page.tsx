@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notebook } from "@content/notebook";
-import { Field } from "@/components/prose/Field";
+import { Field, isReady } from "@/components/prose/Field";
 import { Rise } from "@/components/prose/Prose";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function NotebookPage() {
       </header>
       <section aria-label="Questions" className="surface-wine band">
         <ul className="frame">
-          {notebook.map((entry, index) => (
+          {notebook.filter((entry) => isReady(entry.question)).map((entry, index) => (
             <li key={index} className="entry" data-reveal="">
               <p className="tag data pt-2">{entry.status}</p>
               <div>

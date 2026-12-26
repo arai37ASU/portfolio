@@ -30,6 +30,7 @@ export function Cover() {
       <Fillet />
       <div className="frame hero">
         <div className="hero-head">
+          <p className="hero-kicker data hero-fade">{site.headline.join(" · ")}</p>
           <Name />
         </div>
 

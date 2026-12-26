@@ -1,79 +1,67 @@
-import { planned, projects } from "@content/projects";
-import { Field } from "@/components/prose/Field";
-import { Plate } from "@/components/project/Plate";
+import { inDevelopment, projects } from "@content/projects";
+import { Rise } from "@/components/prose/Prose";
 import { ProjectTitle } from "@/components/project/ProjectTitle";
-import { Sketch } from "@/components/project/Sketch";
-import { WallLabel } from "@/components/project/WallLabel";
+
+// Numbers follow the list order, so a new project only needs adding to content/projects.ts.
+const number = (index: number) => String(index + 1).padStart(2, "0");
 
 export function CaseFiles() {
-  const [lead, ...others] = projects.filter((project) => !project.study && !project.upcoming);
-  const upcoming = projects.filter((project) => project.upcoming);
-  const studies = projects.filter((project) => project.study);
+  const listed = [...projects.filter((project) => !project.upcoming), ...projects.filter((project) => project.upcoming)];
 
   return (
-    <section id="work" aria-label="Selected work" className="surface-burgundy band">
+    <section id="work" aria-labelledby="work-title" className="surface-burgundy band">
       <div className="frame">
-        <p className="tag data mb-5">{lead.tag}</p>
-        <h2 className="title-xl">
-          <a href={`/work/${lead.slug}/`} className="plain"><ProjectTitle project={lead} /></a>
+        <h2 id="work-title" className="title-lg mb-[clamp(2rem,4vw,3.5rem)]">
+          <Rise>Selected <i>work</i></Rise>
         </h2>
-        {lead.cover && (
-          <a href={`/work/${lead.slug}/`} className="plain block" data-cursor="Read" aria-label={`Read the ${lead.name} case file`}>
-            <Plate image={lead.cover} sizes="(min-width: 54rem) 70vw, 100vw" className="file-plate" slug={lead.slug} />
-          </a>
-        )}
-        <article className="sheet" data-sheet="">
-          <WallLabel project={lead} />
-          <div className="beat"><h4>The problem</h4><p><Field value={lead.problem} /></p></div>
-          <div className="beat"><h4>The result</h4><p>{lead.results[0].claim}{lead.results[0].detail}</p></div>
-          <div className="beat"><h4>Where it stops</h4><p>It flagged 1,189 tickets and 848 breached, but it missed 995 others. And the data is synthetic.</p></div>
-          <div className="links data">
-            <a href={`/work/${lead.slug}/`}>Read the case file</a>
-            {lead.links.map((link) => (
-              <a key={link.href} href={link.href}>{link.label}</a>
-            ))}
-          </div>
-        </article>
-
-        {others.map((project) => (
-          <article key={project.slug} className="file-second">
-            <h2 className="title-lg file-second-title">
-              <a href={`/work/${project.slug}/`} className="plain" data-cursor="Read"><ProjectTitle project={project} /></a>
-            </h2>
-            <div className="file-second-tale">
-              <p className="tag data">{project.tag}</p>
-              <p>{project.summary}</p>
-              <p className="data"><a href={`/work/${project.slug}/`}>Read the case file</a></p>
-            </div>
-          </article>
-        ))}
-
-        {upcoming.map((project) => (
-          <article key={project.slug} className="upcoming">
-            <div className="upcoming-title">
-              <p className="status data">{project.tag}</p>
-              <h2 className="title-lg">
-                <a href={`/work/${project.slug}/`} className="plain"><ProjectTitle project={project} /></a>
-              </h2>
-              <p>{project.summary}</p>
-              <p className="data"><a href={`/work/${project.slug}/`}>See the plan</a></p>
-            </div>
-            <div className="upcoming-sketch">
-              <Sketch />
-            </div>
-          </article>
-        ))}
-
-        <div className="studies">
-          {studies.map((study) => (
-            <a key={study.slug} href={`/work/${study.slug}/`} className="study plain" data-reveal="">
-              <span className="study-name">{study.name} {study.accent}</span>
-              <span>{study.summary}</span>
-            </a>
+        <ol className="work-list">
+          {listed.map((project, index) => (
+            <li
+              key={project.slug}
+              className="work-row"
+              data-planned={project.upcoming ? "" : undefined}
+              data-cursor={project.upcoming ? undefined : "Read"}
+              data-reveal=""
+            >
+              <span className="work-num data">
+                {number(index)}
+                {/* Beside the number, so it has a fixed place and never pushes a long title onto another line */}
+                <span className="work-arrow" aria-hidden="true">&rarr;</span>
+              </span>
+              <div className="work-main">
+                <h3 className="work-title">
+                  <a href={`/work/${project.slug}/`} className="plain work-open">
+                    <ProjectTitle project={project} />
+                  </a>
+                </h3>
+                <p className="work-desc">{project.summary}</p>
+              </div>
+              <div className="work-meta data">
+                {project.upcoming ? <span className="status">{project.tag}</span> : <span className="work-kind">{project.kind}</span>}
+                <span className="work-links">
+                  <a href={`/work/${project.slug}/`}>{project.upcoming ? "See the plan" : "Case study"}</a>
+                  {project.links.map((link) => (
+                    <a key={link.href} href={link.href}>{link.label}</a>
+                  ))}
+                </span>
+              </div>
+            </li>
           ))}
-        </div>
-
-        <p className="tag data mt-9">Next in the series: {planned}. Planned, not started.</p>
+          {inDevelopment.map((project, index) => (
+            <li key={project.name} className="work-row" data-planned="" data-reveal="">
+              <span className="work-num data">{number(listed.length + index)}</span>
+              <div className="work-main">
+                <h3 className="work-title">
+                  {project.name}<i>{project.accent}</i>
+                </h3>
+                <p className="work-desc">{project.summary}</p>
+              </div>
+              <div className="work-meta data">
+                <span className="status">In development</span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

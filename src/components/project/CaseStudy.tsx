@@ -1,5 +1,5 @@
 import type { Project } from "@content/projects";
-import { Field } from "@/components/prose/Field";
+import { Field, isReady, showMarkers } from "@/components/prose/Field";
 import { Claim, Note, Rise } from "@/components/prose/Prose";
 import { Plate } from "./Plate";
 import { Sketch } from "./Sketch";
@@ -25,7 +25,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
               <p className="sketch-note data">A sketch of the idea. There&apos;s no data here yet.</p>
             </div>
           )}
-          {project.needsScreens && (
+          {project.needsScreens && showMarkers && (
             <p className="plate-empty case-plate pending">[Screens from the project: needed from you]</p>
           )}
         </div>
@@ -35,10 +35,12 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         <div className="frame case-two">
           <WallLabel project={project} />
           <div>
-            <div className="case-block" data-reveal="">
-              <h2>{project.upcoming ? "The idea" : "The problem"}</h2>
-              <p><Field value={project.problem} /></p>
-            </div>
+            {isReady(project.problem) && (
+              <div className="case-block" data-reveal="">
+                <h2>{project.upcoming ? "The idea" : "The problem"}</h2>
+                <p><Field value={project.problem} /></p>
+              </div>
+            )}
             <div className="case-block" data-reveal="">
               <h2>{project.upcoming ? "What it will focus on" : "My approach"}</h2>
               <p><Field value={project.approach} /></p>
@@ -94,7 +96,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         </section>
       )}
 
-      {project.limits && (
+      {project.limits && isReady(project.limits) && (
         <section aria-labelledby="limits" className="surface-leaf band" data-surface="leaf">
           <div className="frame">
             <h2 id="limits" className="title-lg mb-8"><Rise>Where it <i>stops working</i></Rise></h2>

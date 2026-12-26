@@ -1,4 +1,5 @@
 import { interests } from "@content/community";
+import { showMarkers } from "@/components/prose/Field";
 import { Rise } from "@/components/prose/Prose";
 import { Plate } from "@/components/project/Plate";
 
@@ -17,7 +18,7 @@ export function Beyond() {
               ) : (
                 <div className="empty-plate" style={{ aspectRatio: interest.ratio }} aria-hidden="true">
                   <span className="empty-plate-word">{interest.plate}</span>
-                  <span className="empty-plate-note data">Photograph to come</span>
+                  {showMarkers && <span className="empty-plate-note data">Photograph to come</span>}
                 </div>
               )}
               <h3>{interest.title}</h3>

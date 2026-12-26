@@ -1,64 +1,80 @@
 export type Role = {
-  period: string;
   title: string;
   organization: string;
+  start: string; // "YYYY-MM"
+  end?: string; // "YYYY-MM", or leave out for a current role
+  mode?: "Remote" | "On-site";
   summary?: string;
 };
 
-// Most recent first. Wording is mine, facts come from the LinkedIn record.
+// Titles and dates are exactly as on LinkedIn. The list is sorted when shown, so order here doesn't matter.
 export const roles: Role[] = [
   {
-    period: "2025 to now",
-    title: "Administrative & Technical Operations Lead",
-    organization: "Engineering Technical Services, ASU",
-    summary: "Requests, purchasing and reporting across ServiceNow and Workday, plus Python automation for the repetitive parts.",
-  },
-  {
-    period: "2026 to now",
     title: "Learning Experience Design Assistant",
     organization: "Learning and Teaching Hub, ASU",
-    summary: "Quality and accessibility checks on 100+ course assets used by 300+ students and faculty.",
+    start: "2026-05",
+    mode: "Remote",
+    summary:
+      "Support the development and upkeep of digital course content used by 300+ students and faculty, including quality and accessibility checks across 100+ course assets.",
   },
   {
-    period: "2025 to 2026",
+    title: "Administrative & Technical Operations Lead",
+    organization: "Engineering Technical Services, ASU",
+    start: "2025-08",
+    mode: "On-site",
+    summary:
+      "Coordinate service requests, purchasing and reporting across ServiceNow and Workday for 500+ faculty, staff and students, and write Python automation for repetitive tasks.",
+  },
+  {
     title: "Frontend Developer Intern",
     organization: "JobQue.ai, Qualaces",
-    summary: "React, Firebase and AWS-backed APIs, from sprint planning through testing.",
+    start: "2025-08",
+    end: "2026-05",
+    mode: "Remote",
+    summary: "Built and refined 15+ React components and integrated Firebase and AWS-backed APIs, working in weekly sprints with 5+ developers.",
   },
   {
-    period: "2025 to 2026",
-    title: "Business Operations & Reporting Aide",
-    organization: "School of Electrical, Computer and Energy Engineering, ASU",
-    summary: "Financial documentation and structured records that gave leadership a clearer view of the work.",
+    title: "Business Operations & Data Analyst",
+    organization: "School of Electrical, Computer and Energy Engineering (ECEE), ASU",
+    start: "2025-02",
+    end: "2026-05",
+    mode: "On-site",
+    summary: "Supported financial documentation, resource requests and data management, coordinating operations across multiple teams.",
   },
   {
-    period: "2025",
-    title: "Office OHR Aide",
+    title: "Technical Services Operations Analyst",
     organization: "Engineering Technical Services, ASU",
-    summary: "The department's main day-to-day support during limited staffing, with 150+ transactions processed and tracked.",
+    start: "2025-05",
+    end: "2025-08",
+    mode: "On-site",
+    summary:
+      "Kept business processes running during limited staffing, supporting 200+ faculty, staff, students and vendors and tracking 150+ purchasing and travel transactions.",
   },
   {
-    period: "2024 to 2025",
     title: "Section Leader",
     organization: "Arizona State University",
-    summary: "Weekly ASU 101 sessions for 100+ first-year engineering students.",
+    start: "2024-08",
+    end: "2025-05",
+    mode: "On-site",
+    summary: "Led weekly ASU 101 sessions for 100+ first-year engineering students.",
   },
   {
-    period: "2024",
     title: "E2 Camp Counselor",
     organization: "Arizona State University",
+    start: "2024-07",
+    end: "2024-08",
   },
 ];
 
 export const education: { period: string; degree: string; school: string; detail: string }[] = [
   {
-    period: "2026 to 2027",
+    period: "May 2026 – Dec 2027",
     degree: "M.S. Computer Science",
     school: "Ira A. Fulton Schools of Engineering, ASU",
-    detail: "4.0 GPA so far, finishing December 2027.",
+    detail: "4.0 GPA so far.",
   },
   {
-    period: "2022 to 2026",
+    period: "Aug 2022 – May 2026",
     degree: "B.S. Computer Science, minor in Data Science",
     school: "Ira A. Fulton Schools of Engineering, ASU",
     detail: "3.79 GPA.",

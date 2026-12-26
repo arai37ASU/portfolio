@@ -1,12 +1,14 @@
 import type { Filled } from "./types";
 
 export const site = {
+  url: "https://arai37asu.github.io",
   name: "Anshika Rai",
   description:
-    "Anshika Rai is a Computer Science master's student at Arizona State University who builds software and machine learning systems.",
-  intro: "I'm a Computer Science graduate student at Arizona State, working across AI, data science and software.",
-  aside: "I'm happiest with a messy real-world problem and a dataset to argue with.",
-  openTo: "Open to software engineering and ML roles",
+    "Anshika Rai is a Computer Science master's student at Arizona State University focused on data science, analytics and machine learning.",
+  headline: ["Data Science", "Analytics", "Machine Learning"],
+  intro: "I'm a Computer Science master's student at Arizona State University, focused on data science, analytics and machine learning.",
+  aside: "I like turning complex data into clear insights, and building practical tools that help people make better decisions.",
+  openTo: "Open to data science, data analytics, data engineering and ML roles",
   portrait: {
     src: "/images/anshika-portrait.jpg",
     alt: "Portrait of Anshika Rai, smiling, in glasses, a black blazer and a burgundy top.",
@@ -27,5 +29,5 @@ export const statement: { text?: string; figure?: string }[] = [
   { figure: "200+" },
   { text: " requests a year, " },
   { figure: "$100K+" },
-  { text: " in purchasing to reconcile. Alongside it, I build software for the same kind of problem." },
+  { text: " in purchasing to reconcile. Alongside it, I build data and machine learning projects around the same kind of problem." },
 ];

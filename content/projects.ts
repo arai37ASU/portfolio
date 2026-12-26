@@ -11,7 +11,9 @@ export type Project = {
   slug: string;
   name: string;
   accent?: string; // the part of the name set in italic champagne
+  joined?: boolean; // no space before the accent, as in QuantStream
   tag: string;
+  kind: string; // a short label for the project list
   summary: string;
   label: { term: string; value: string }[];
   problem: Filled;
@@ -37,7 +39,8 @@ export const projects: Project[] = [
     name: "OpsPilot",
     accent: "AI",
     tag: "Case file, 2026",
-    summary: "Predicting which service tickets will miss their deadline, at the moment they're created.",
+    kind: "Machine learning · Python · SQL",
+    summary: "A data pipeline and machine learning model that flag, as soon as a service ticket is created, whether it's likely to miss its deadline.",
     label: [
       { term: "Medium", value: "Python, PostgreSQL, XGBoost, FastAPI, Docker, JavaScript, Claude API" },
       { term: "Dimensions", value: "34,426 training tickets, 11,747 test tickets" },
@@ -120,68 +123,289 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "jobque-ai",
-    name: "JobQue",
-    accent: ".ai",
-    tag: "Internship and capstone, Aug 2025 to May 2026",
-    summary: "Frontend work on a product's workflows, navigation and forms, as an intern with Qualaces.",
-    needsScreens: true,
+    slug: "quantstream",
+    name: "Quant",
+    accent: "Stream",
+    joined: true,
+    tag: "Data pipeline, 2026",
+    kind: "Data engineering · Python · SQL",
+    summary: "A daily market-data pipeline that validates stock prices, stores them in a time-series database and computes technical features. It's safe to re-run.",
     label: [
-      { term: "Medium", value: "React, JavaScript, HTML and CSS, Firebase, REST and AWS-backed APIs" },
-      { term: "Dimensions", value: "15+ components, 20+ issues resolved, 5+ developers" },
-      { term: "Provenance", value: "Frontend Developer Intern, Qualaces, remote" },
-      { term: "Status", value: "Internship complete" },
-    ],
-    problem: { pending: "what JobQue.ai does and who it's for" },
-    approach:
-      "I worked with developers and sponsor stakeholders in weekly sprints, turning product requirements into features and carrying them through implementation, code review and testing in GitHub.",
-    decisions: [],
-    results: [
-      {
-        claim: "15+ React components",
-        detail: " built and refined across responsive workflows, navigation, forms and product interactions.",
-        note: "From my LinkedIn record of the internship.",
-      },
-      {
-        claim: "20+ issues resolved",
-        detail: " across UI, usability and integration, through testing, debugging and code refinement.",
-        note: "From my LinkedIn record of the internship.",
-      },
-    ],
-    limits: { pending: "what you'd do differently, or what you'd want to fix next" },
-    links: [],
-    gallery: [],
-  },
-  {
-    slug: "data-visualization-dashboard",
-    name: "Interactive Data Visualization",
-    accent: "Dashboard",
-    tag: "In development",
-    upcoming: true,
-    summary: "A planned interactive dashboard for exploring data, telling a clear visual story and finding insights people can act on.",
-    label: [
-      { term: "Focus", value: "Data exploration, visual storytelling, actionable insights" },
-      { term: "Dataset", value: "To be chosen" },
-      { term: "Medium", value: "To be chosen when the build starts" },
-      { term: "Status", value: "In development" },
+      { term: "Medium", value: "Python, pandas, PostgreSQL with TimescaleDB, Airflow, Docker, Terraform, GitHub Actions" },
+      { term: "Dimensions", value: "5 tickers, 2,253 trading days each, 2018 to December 2026" },
+      { term: "Provenance", value: "Yahoo Finance daily prices, via yfinance" },
+      { term: "Status", value: "Runs locally. The AWS setup is tested as code, not deployed." },
     ],
     problem:
-      "A static chart answers one question. I want to build something that lets people ask their own, then follow the data to a conclusion they can use.",
+      "Market data arrives with gaps, bad rows and prices that get restated later. A pipeline that runs every day has to handle all three without duplicating rows or quietly storing mistakes.",
     approach:
-      "The work will center on three things: exploring the data freely, telling a clear story with it, and ending on insights someone could act on. The dataset, features and tools come next.",
-    decisions: [],
-    results: [],
-    limits: null,
+      "Each run saves the raw download, rejects bad rows with a logged reason, merges the rest into TimescaleDB and computes returns, volatility, RSI and Bollinger Bands. Airflow schedules it per ticker, with retries and a data check after every load.",
+    decisions: [
+      {
+        title: "Compare prices with a tolerance",
+        body: "The first re-run reported about 1,500 changed rows per ticker when nothing had changed. Yahoo's adjusted prices carry tiny rounding noise, so only a real move now counts as an update.",
+      },
+      {
+        title: "Download the full history each time",
+        body: "A dividend or split changes adjusted prices going back years. Loading only new days would leave the old ones wrong.",
+      },
+      {
+        title: "Never fill in missing data",
+        body: "Bad rows are dropped and long gaps are logged. Nothing is forward-filled or guessed.",
+      },
+    ],
+    results: [
+      {
+        claim: "A second run changes nothing",
+        detail: ": 0 rows inserted, 0 updated and 2,253 unchanged for each ticker.",
+        note: "From the pipeline log of a repeat run on the same day.",
+      },
+      {
+        claim: "One bad ticker doesn't stop the rest",
+        detail: ". In a test with a made-up symbol, that task failed after three attempts while SPY loaded and passed its check.",
+        note: "A real Airflow run on my laptop, shown below.",
+      },
+      {
+        claim: "50 automated tests",
+        detail: " cover the features, database merges, validation and scheduling.",
+        note: "46 pipeline tests and 4 Airflow tests, run by GitHub Actions on every push.",
+      },
+    ],
+    limits:
+      "It covers daily prices only, from an unofficial source that suits learning and wouldn't suit a commercial system. The AWS design is checked against a mocked provider, which can't prove that a real server would start correctly.",
+    links: [{ label: "Code", href: `${github}/QuantStream` }],
+    gallery: [
+      {
+        src: "/images/quantstream-airflow.jpg",
+        alt: "An Airflow run where the made-up ticker's load task failed and both SPY tasks succeeded.",
+        width: 1211,
+        height: 908,
+        caption: "Airflow. A made-up ticker fails while SPY loads and passes its check.",
+      },
+    ],
+  },
+  {
+    slug: "operations-intelligence",
+    name: "Operations",
+    accent: "Intelligence",
+    tag: "Interactive dashboard, 2026",
+    kind: "Data analytics · SQL · Streamlit",
+    summary: "An interactive procurement dashboard that shows where a budget drifts, which suppliers are slipping and what off-contract buying costs.",
+    label: [
+      { term: "Medium", value: "Python, SQL (SQLite), pandas, statsmodels, Plotly, Streamlit" },
+      { term: "Dimensions", value: "39,347 purchase orders, 140 suppliers, 6 pages" },
+      { term: "Provenance", value: "Synthetic data for a fictional manufacturer, with known patterns built in" },
+      { term: "Status", value: "Runs locally. Code not yet published." },
+    ],
+    problem:
+      "A company can sit almost exactly on budget and still have serious problems underneath. In this dataset, 2025 spend is only 2.1% over, but that nets $10.0M of overruns against $5.6M of underspend.",
+    approach:
+      "I built a seeded pipeline that generates, cleans and validates three years of purchasing data, then defined every metric in SQL. Filters apply across the whole dashboard, and chart titles recalculate to state the finding for whatever is on screen.",
+    decisions: [
+      {
+        title: "Compare like with like",
+        body: "Off-contract orders look 42% dearer, but they're a different mix of items. A regression compares the same item, month and order size instead.",
+      },
+      {
+        title: "Correct for looking 140 times",
+        body: "Testing every supplier would flag about seven by chance. The delivery alerts correct for that before calling a decline real.",
+      },
+      {
+        title: "Count overdue orders as late",
+        body: "Measuring only delivered orders leaves out the worst cases and flatters the on-time rate.",
+      },
+    ],
+    results: [
+      {
+        claim: "The real premium was 9.8%, not 42%",
+        detail: ", once off-contract orders were compared like for like.",
+        note: "95% interval 8.6% to 11.0%. The effect was designed into the data, so this shows the method recovers it.",
+      },
+      {
+        claim: "One supplier flagged out of 140",
+        detail: ": the one whose on-time rate fell from 76% to 60%.",
+        note: "Fisher exact tests with Benjamini-Hochberg correction. It was the only decline built into the data.",
+      },
+      {
+        claim: "A $20.9M rise, fully explained",
+        detail: " as $11.1M of volume and $9.8M of price.",
+        note: "2024 to 2025. The two parts reconcile exactly to the change in spend.",
+      },
+    ],
+    limits:
+      "The company, its suppliers and every figure here are synthetic, because I found no public dataset that combines budgets, delivery promises and approval times. The results show the method works. They aren't business outcomes.",
     links: [],
-    gallery: [],
+    cover: {
+      src: "/images/operations-overview.jpg",
+      alt: "The dashboard overview: spend, budget variance, on-time delivery and a ranked table of priorities.",
+      width: 1440,
+      height: 1030,
+    },
+    gallery: [
+      {
+        src: "/images/operations-suppliers.jpg",
+        alt: "The suppliers page: on-time rate plotted against spend, and the most concentrated categories.",
+        width: 1440,
+        height: 1030,
+        caption: "Suppliers. On-time rate against spend, and who each category depends on.",
+      },
+      {
+        src: "/images/operations-savings.jpg",
+        alt: "The savings page: off-contract share by department and the items with the largest price gaps.",
+        width: 1440,
+        height: 1030,
+        caption: "Savings. Off-contract buying by department and item.",
+      },
+    ],
+  },
+  {
+    slug: "learnassist-ai",
+    name: "LearnAssist",
+    accent: "AI",
+    tag: "AI application, 2026",
+    kind: "RAG · Python · React",
+    summary: "A course assistant that answers questions from uploaded readings, cites the exact passage, and is measured on how often it gets things right.",
+    label: [
+      { term: "Medium", value: "Python, FastAPI, FAISS, SQLite, Llama 3.2, MCP, React, TypeScript, Docker" },
+      { term: "Dimensions", value: "37 evaluation questions, 2 sample courses, 6 MCP tools" },
+      { term: "Provenance", value: "Original sample course materials, written for the project" },
+      { term: "Status", value: "Live as a read-only demo" },
+    ],
+    problem:
+      "Students already ask general chatbots about their coursework. The answers sound confident, but they may contradict what was taught, and there's no easy way to check them.",
+    approach:
+      "I built a retrieval pipeline that finds the relevant passages, asks a model for an answer with quotes, and checks that each quote really appears in the source. A fixed set of questions then measures accuracy, citations and refusals.",
+    decisions: [
+      {
+        title: "Check every quote in code",
+        body: "A citation counts only if its words appear in the retrieved passage. An answer with no valid citation is marked unverified.",
+      },
+      {
+        title: "Keep the test questions separate",
+        body: "Settings were chosen on 12 questions and measured on 25 others. I didn't re-tune after seeing the test results.",
+      },
+      {
+        title: "Compare against no model at all",
+        body: "A baseline that only quotes retrieved sentences shows what the language model adds, and what it costs.",
+      },
+    ],
+    results: [
+      {
+        claim: "The right passage, 20 times out of 20",
+        detail: ", among the top five results for every answerable test question.",
+        note: "Small sample course material, so retrieval is easier here than on a full library.",
+      },
+      {
+        claim: "The model refused better but answered worse",
+        detail: ". Llama 3.2 declined 3 of 5 unanswerable questions against the baseline's 1, but got 55% of answers right against 70%.",
+        note: "25 test questions. It lost points mostly for correct answers with a missing or paraphrased citation.",
+      },
+      {
+        claim: "87% of its citations were real quotes",
+        detail: ", and the check caught the rest.",
+        note: "Llama 3.2 (3B) running on an 8 GB laptop.",
+      },
+    ],
+    limits:
+      "The test set is small and the model is a 3-billion-parameter one. The check confirms that a quote exists, not that it supports the answer, so a real but unrelated quote can still pass. The live demo uses the baseline without a language model.",
+    links: [
+      { label: "Live demo", href: "https://learnassist-demo.onrender.com" },
+      { label: "Code", href: `${github}/learnassist-ai` },
+    ],
+    cover: {
+      src: "/images/learnassist-answer.jpg",
+      alt: "LearnAssist answering a question about negative edge weights, with the cited PDF page open below the answer.",
+      width: 1211,
+      height: 908,
+    },
+    gallery: [
+      {
+        src: "/images/learnassist-evaluation.jpg",
+        alt: "The evaluation page comparing Llama 3.2 with the baseline on accuracy, refusals, citations and speed.",
+        width: 1211,
+        height: 908,
+        caption: "Evaluation. Both answer engines on the same questions.",
+      },
+      {
+        src: "/images/learnassist-home.jpg",
+        alt: "The LearnAssist start screen, drawn as a pixel-art sea with a small mascot in a boat.",
+        width: 1211,
+        height: 908,
+        caption: "The start screen, with Pip the mascot.",
+      },
+    ],
+  },
+  {
+    slug: "gpuinsight",
+    name: "GPU",
+    accent: "Insight",
+    joined: true,
+    tag: "Benchmark study, 2026",
+    kind: "ML performance · PyTorch",
+    summary: "A benchmark that measures when a GPU actually beats a CPU for machine learning work, and by how much.",
+    label: [
+      { term: "Medium", value: "Python, PyTorch, pandas, Plotly, Streamlit, GitHub Actions" },
+      { term: "Dimensions", value: "8 workloads, 30 repeats per case, 3 full runs" },
+      { term: "Provenance", value: "Measured on an Apple M2 laptop with 8 GB of memory" },
+      { term: "Status", value: "Complete on Apple hardware. NVIDIA results still to come." },
+    ],
+    problem:
+      "\"Use a GPU, it's faster\" is only sometimes true. Every job handed to a GPU has a fixed cost, so small ones can run slower. It helps to know where that line sits before paying for one.",
+    approach:
+      "I timed the same matrix, tensor, inference and training workloads on a CPU and a GPU, at sizes from small to large. Results go through validation into a dashboard that shows where the GPU starts to win.",
+    decisions: [
+      {
+        title: "Wait for the GPU to finish",
+        body: "PyTorch returns before the GPU is done. The timer waits at both ends of each sample, or the GPU would look faster than it is.",
+      },
+      {
+        title: "Report the median and flag the noise",
+        body: "One slow outlier shouldn't decide a result. Anything that varies by more than 15% is marked as noisy.",
+      },
+      {
+        title: "Leave unavailable numbers empty",
+        body: "Apple GPUs don't report utilization here. Those cells stay blank with a reason, never an estimate.",
+      },
+    ],
+    results: [
+      {
+        claim: "The GPU lost on small jobs",
+        detail: ", running at under a fifth of the CPU's speed for single-item inference.",
+        note: "0.16 to 0.19 times CPU speed for a small neural network at batch size 1, across three runs.",
+      },
+      {
+        claim: "About 4.7 times faster on large batches",
+        detail: " of image-model inference, where the CPU had already levelled off.",
+        note: "4.72 to 4.76 times for a small CNN at batch size 512, across three runs.",
+      },
+    ],
+    limits:
+      "These are results from one laptop, with small untrained models and random input, so they measure speed and not accuracy. The NVIDIA path is written but hasn't been run on real hardware yet.",
+    links: [{ label: "Code", href: `${github}/gpuinsight` }],
+    cover: {
+      src: "/images/gpuinsight-overview.jpg",
+      alt: "The GPUInsight dashboard: eight small charts showing GPU speed relative to the CPU as the work gets larger.",
+      width: 1440,
+      height: 1049,
+    },
+    gallery: [
+      {
+        src: "/images/gpuinsight-batch.jpg",
+        alt: "Two charts showing throughput and waiting time for CNN inference as batch size grows.",
+        width: 1440,
+        height: 842,
+        caption: "Batch size. Throughput, and what it costs in waiting time.",
+      },
+    ],
   },
   {
     slug: "gender-pay-gap",
     name: "Gender Pay",
     accent: "Gap",
     tag: "Data study",
+    kind: "Data analysis · R",
     study: true,
-    summary: "How pay differences shift with education, job title, seniority, performance and bonuses.",
+    summary: "An R analysis of how the gender pay gap changes with education, job title, seniority, performance and bonuses.",
     label: [
       { term: "Medium", value: "R, dplyr, tidyr, readr, ggplot2, plotly" },
       { term: "Dimensions", value: "About 1,000 employee records" },
@@ -210,13 +434,118 @@ export const projects: Project[] = [
     links: [{ label: "Code", href: `${github}/Gender-Pay-Gap-Analysis` }],
     gallery: [],
   },
+  {
+    slug: "budget-tracker",
+    name: "Budget",
+    accent: "Tracker",
+    tag: "Reporting tool, 2026",
+    kind: "Financial reporting · Python",
+    summary: "A reporting tool that turns a department's ledger and open purchase orders into budget reports, a year-end forecast and a list of errors to fix.",
+    label: [
+      { term: "Medium", value: "Python, pandas, matplotlib, pytest" },
+      { term: "Dimensions", value: "8 budget accounts, 4 reports, 3 charts" },
+      { term: "Provenance", value: "Generated data, modeled on a university department" },
+      { term: "Status", value: "Complete" },
+    ],
+    problem:
+      "Money that's been promised but not yet paid is easy to miss. An account can look healthy in the ledger while an open purchase order has already used up the rest of it.",
+    approach:
+      "The tool checks that every ledger entry balances, compares spending and open orders with the budget, projects the year end, and lists whatever needs attention.",
+    decisions: [
+      {
+        title: "Check each transaction, not the total",
+        body: "Two errors in opposite directions can cancel out. Checking entries one at a time catches both.",
+      },
+      {
+        title: "Count what's on order",
+        body: "Open purchase orders come off the available balance, but stay out of the forecast, where they'd be counted twice.",
+      },
+    ],
+    results: [
+      {
+        claim: "Hardware was over budget before it was paid for",
+        detail: ": 102.8% committed, once $105,000 of open orders was counted.",
+        note: "Generated data, six months into the fiscal year.",
+      },
+      {
+        claim: "Both planted errors were found",
+        detail: ": a mistyped amount and a charge with no matching credit.",
+        note: "I put two mistakes in the ledger on purpose to test the check.",
+      },
+    ],
+    limits:
+      "The data is generated. The forecast assumes spending stays even month to month, so a large yearly bill would throw it off.",
+    links: [{ label: "Code", href: `${github}/budget-tracker` }],
+    cover: {
+      src: "/images/budget-usage.jpg",
+      alt: "Bar chart of budget committed by account, with computer hardware at 103% and over budget.",
+      width: 1350,
+      height: 720,
+    },
+    gallery: [
+      {
+        src: "/images/budget-forecast.jpg",
+        alt: "Bar chart of projected year-end spending, with travel and contract services over budget.",
+        width: 1350,
+        height: 720,
+        caption: "Year-end forecast at the current monthly pace.",
+      },
+    ],
+  },
+  {
+    slug: "jobque-ai",
+    name: "JobQue",
+    accent: ".ai",
+    joined: true,
+    tag: "Internship and capstone, Aug 2025 to May 2026",
+    kind: "Frontend internship · React",
+    summary: "Frontend work on JobQue.ai's workflows, navigation and forms, built in React during my internship with Qualaces.",
+    needsScreens: true,
+    label: [
+      { term: "Medium", value: "React, JavaScript, HTML and CSS, Firebase, REST and AWS-backed APIs" },
+      { term: "Dimensions", value: "15+ components, 20+ issues resolved, 5+ developers" },
+      { term: "Provenance", value: "Frontend Developer Intern, Qualaces, remote" },
+      { term: "Status", value: "Internship complete" },
+    ],
+    problem: { pending: "what JobQue.ai does and who it's for" },
+    approach:
+      "I worked with developers and sponsor stakeholders in weekly sprints, turning product requirements into features and carrying them through implementation, code review and testing in GitHub.",
+    decisions: [],
+    results: [
+      {
+        claim: "15+ React components",
+        detail: " built and refined across responsive workflows, navigation, forms and product interactions.",
+        note: "From my LinkedIn record of the internship.",
+      },
+      {
+        claim: "20+ issues resolved",
+        detail: " across UI, usability and integration, through testing, debugging and code refinement.",
+        note: "From my LinkedIn record of the internship.",
+      },
+    ],
+    limits: { pending: "what you'd do differently, or what you'd want to fix next" },
+    links: [],
+    gallery: [],
+  },
 ];
 
-export const planned = "QuantStream Intelligence";
+// Being built, with no case study yet. Listed after the finished projects.
+export const inDevelopment = [
+  {
+    name: "VA Contract",
+    accent: " Competition",
+    summary: "Who really competes for the Department of Veterans Affairs' contracts, using 787,409 public spending records. The analysis is done and a Tableau dashboard is next.",
+  },
+  {
+    name: "pq",
+    accent: "ready",
+    summary: "A scanner that finds the encryption in a codebase that a future quantum computer could break, so it can be replaced first.",
+  },
+];
 
 export function fullName(project: Project) {
   if (!project.accent) return project.name;
-  return project.accent.startsWith(".") ? `${project.name}${project.accent}` : `${project.name} ${project.accent}`;
+  return project.joined ? `${project.name}${project.accent}` : `${project.name} ${project.accent}`;
 }
 
 export function nextProject(slug: string) {

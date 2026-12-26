@@ -7,8 +7,7 @@ import { WorkSwitch } from "./WorkSwitch";
 
 const sections = [
   { href: "/#work", label: "Work" },
-  { href: "/#record", label: "Record" },
-  { href: "/#community", label: "Community" },
+  { href: "/#record", label: "Experience" },
   { href: "/evidence/", label: "Evidence" },
   { href: "/notebook/", label: "Notebook" },
   { href: "/#contact", label: "Contact" },

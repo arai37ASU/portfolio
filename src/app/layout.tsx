@@ -28,8 +28,16 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: site.name, template: `%s, ${site.name}` },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}, ${site.headline.join(", ")}`, template: `%s, ${site.name}` },
   description: site.description,
+  // The preview shown when the link is shared, for example on LinkedIn.
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    images: [{ url: "/images/share-card.jpg", width: 1200, height: 630, alt: `${site.name}. ${site.headline.join(", ")}.` }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
