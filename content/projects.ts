@@ -66,7 +66,7 @@ export const projects: Project[] = [
       },
       {
         title: "Let code own the numbers",
-        body: "A language model writes the plain-language explanation and nothing else. Code fills in the risk and the reasons, and a draft stating an unsupported number is rejected.",
+        body: "Fixed rules write the plain-language explanations. A language model can take over the wording, but code still fills in the risk and the reasons, and a draft stating an unsupported number is rejected.",
       },
     ],
     results: [
