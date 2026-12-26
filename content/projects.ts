@@ -42,7 +42,7 @@ export const projects: Project[] = [
     kind: "Machine learning · Python · SQL",
     summary: "A data pipeline and machine learning model that flag, as soon as a service ticket is created, whether it's likely to miss its deadline.",
     label: [
-      { term: "Medium", value: "Python, PostgreSQL, XGBoost, FastAPI, Docker, JavaScript, Claude API" },
+      { term: "Medium", value: "Python, PostgreSQL, XGBoost, FastAPI, Docker, JavaScript, LLM API" },
       { term: "Dimensions", value: "34,426 training tickets, 11,747 test tickets" },
       { term: "Provenance", value: "Synthetic university IT service desk, reproducible from a seed" },
       { term: "Status", value: "Running locally. Not yet deployed." },
@@ -66,7 +66,7 @@ export const projects: Project[] = [
       },
       {
         title: "Let code own the numbers",
-        body: "Claude writes the plain-language explanation and nothing else. Code fills in the risk and the reasons, and a draft stating an unsupported number is rejected.",
+        body: "A language model writes the plain-language explanation and nothing else. Code fills in the risk and the reasons, and a draft stating an unsupported number is rejected.",
       },
     ],
     results: [
