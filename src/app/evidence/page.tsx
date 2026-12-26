@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { evidence } from "@content/evidence";
 import { Rise } from "@/components/prose/Prose";
+import { withBase } from "@/lib/path";
 
 export const metadata: Metadata = {
   title: "Evidence index",
@@ -24,7 +25,7 @@ export default function EvidencePage() {
         <ul className="frame index-list">
           {evidence.map((entry) => (
             <li key={entry.term}>
-              <a href={entry.href}>{entry.term}</a>
+              <a href={withBase(entry.href)}>{entry.term}</a>
               <span className="index-where">{entry.where}</span>
             </li>
           ))}

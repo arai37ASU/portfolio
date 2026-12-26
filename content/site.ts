@@ -1,7 +1,7 @@
 import type { Filled } from "./types";
 
 export const site = {
-  url: "https://arai37asu.github.io",
+  url: "https://arai37asu.github.io/portfolio",
   name: "Anshika Rai",
   description:
     "Anshika Rai is a Computer Science master's student at Arizona State University focused on data science, analytics and machine learning.",

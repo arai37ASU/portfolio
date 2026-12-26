@@ -4,6 +4,7 @@ import { projects } from "@content/projects";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { WorkSwitch } from "./WorkSwitch";
+import { withBase } from "@/lib/path";
 
 const sections = [
   { href: "/#work", label: "Work" },
@@ -40,12 +41,12 @@ export function Header() {
   return (
     <header ref={nav} className={home ? "nav nav-home" : "nav"}>
       <div className="frame nav-row">
-        <a href="/" className="nav-name plain">
+        <a href={withBase("/")} className="nav-name plain">
           Anshika Rai
         </a>
         <nav aria-label="Sections" className="nav-links data">
           {sections.map((section) => (
-            <a key={section.href} href={section.href}>
+            <a key={section.href} href={withBase(section.href)}>
               {section.label}
             </a>
           ))}

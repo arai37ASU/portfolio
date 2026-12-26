@@ -5,6 +5,7 @@ import { Plate } from "./Plate";
 import { Sketch } from "./Sketch";
 import { ProjectTitle } from "./ProjectTitle";
 import { WallLabel } from "./WallLabel";
+import { withBase } from "@/lib/path";
 
 export function CaseStudy({ project, next }: { project: Project; next: Project }) {
   return (
@@ -105,7 +106,7 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
         </section>
       )}
 
-      <a href={`/work/${next.slug}/`} className="next-file surface-burgundy plain" data-cursor="Read">
+      <a href={withBase(`/work/${next.slug}/`)} className="next-file surface-burgundy plain" data-cursor="Read">
         <span className="frame block">
           <span className="tag data mb-3 block">{next.upcoming ? "Next file, in development" : "Next file"}</span>
           <span className="title-xl block"><ProjectTitle project={next} /></span>

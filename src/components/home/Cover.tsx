@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site } from "@content/site";
 import { Field } from "@/components/prose/Field";
 import { Fillet } from "./Fillet";
+import { withBase } from "@/lib/path";
 
 // The last word is set in italic, like the rest of the site's display type.
 function Name() {
@@ -37,7 +38,7 @@ export function Cover() {
         <div className="niche">
           <div className="hero-portrait">
             <Image
-              src={site.portrait.src}
+              src={withBase(site.portrait.src)}
               alt={site.portrait.alt}
               width={site.portrait.width}
               height={site.portrait.height}

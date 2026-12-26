@@ -1,6 +1,7 @@
 import { site } from "@content/site";
 import { Field } from "@/components/prose/Field";
 import { Fillet } from "./Fillet";
+import { withBase } from "@/lib/path";
 
 export function Close() {
   return (
@@ -15,8 +16,8 @@ export function Close() {
           <Field value={site.resume} />
         </div>
         <p className="reach-more data">
-          <a href="/evidence/">Evidence index</a>
-          <a href="/notebook/">Open notebook</a>
+          <a href={withBase("/evidence/")}>Evidence index</a>
+          <a href={withBase("/notebook/")}>Open notebook</a>
         </p>
         <p className="colophon">
           Set in Bodoni Moda and Newsreader, built with Next.js and TypeScript. The burgundy comes from book cloth, and
