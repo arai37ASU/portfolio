@@ -174,10 +174,4 @@ export const interests: { title: string; plate: string; text: string; photos: St
       },
     ],
   },
-  {
-    title: "Matcha",
-    plate: "Matcha",
-    text: "I know it's a trend, but I think I'm addicted. It's the only drink I have.",
-    photos: [],
-  },
 ];
