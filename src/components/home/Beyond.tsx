@@ -12,9 +12,18 @@ export function Beyond() {
         </h2>
         <div className="beyond">
           {interests.map((interest) => (
-            <article key={interest.title} className="beyond-piece">
+            <article key={interest.title} className="beyond-piece" data-wide={interest.more ? "" : undefined}>
               {interest.image ? (
-                <Plate image={interest.image} sizes="(min-width: 54rem) 32vw, 100vw" />
+                <>
+                  <Plate image={interest.image} sizes={interest.more ? "(min-width: 54rem) 62vw, 100vw" : "(min-width: 54rem) 32vw, 100vw"} />
+                  {interest.more && (
+                    <div className="beyond-more">
+                      {interest.more.map((image) => (
+                        <Plate key={image.src} image={image} sizes="(min-width: 54rem) 20vw, 33vw" />
+                      ))}
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="empty-plate" style={{ aspectRatio: interest.ratio }} aria-hidden="true">
                   <span className="empty-plate-word">{interest.plate}</span>

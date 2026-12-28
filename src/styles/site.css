@@ -797,6 +797,7 @@
 .beyond {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
   gap: 2.5rem 1.5rem;
 }
 
@@ -810,12 +811,16 @@
   grid-column: span 4;
 }
 
-.beyond-piece:nth-child(2) {
-  margin-top: clamp(2rem, 6vw, 5.5rem);
+/* Traveling has four photos, so it takes the wide side and the other two stack beside it. */
+.beyond-piece[data-wide] {
+  grid-column: 5 / -1;
+  grid-row: 1 / span 2;
 }
 
-.beyond-piece:nth-child(3) {
-  margin-top: clamp(1rem, 3vw, 2.75rem);
+.beyond-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
 }
 
 .beyond-piece h3 {
@@ -1175,11 +1180,18 @@
     padding-top: 0.6em;
   }
 
+  .beyond {
+    grid-template-rows: none;
+  }
+
   .beyond-piece,
-  .beyond-piece:nth-child(2),
-  .beyond-piece:nth-child(3) {
+  .beyond-piece[data-wide] {
     grid-column: 1 / -1;
-    margin-top: 0;
+    grid-row: auto;
+  }
+
+  .beyond-more {
+    gap: 0.5rem;
   }
 
   .case-two > :first-child,

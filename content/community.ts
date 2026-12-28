@@ -10,20 +10,51 @@ export const interlude: { text: string; mark?: boolean }[][] = [
 
 // To add a photo: put the file in public/images, then replace null with
 // { src: "/images/your-photo.jpg", alt: "What the photo shows", width: 1200, height: 1500 }
-export const interests: { title: string; plate: string; text: string; ratio: string; image: ProjectImage | null }[] = [
+// "more" is an optional row of smaller photos under the main one.
+export const interests: { title: string; plate: string; text: string; ratio: string; image: ProjectImage | null; more?: ProjectImage[] }[] = [
   {
     title: "Painting",
     plate: "Painting",
     text: "Painting is how I make something with no brief and no tests. It's the part of my week that's only about colour.",
     ratio: "4 / 5",
-    image: null,
+    image: {
+      src: "/images/painting-carnations.jpg",
+      alt: "Two small paintings of pink and purple carnations tied with a lace bow, in ornate gold oval frames.",
+      width: 916,
+      height: 572,
+    },
   },
   {
     title: "Traveling",
     plate: "Traveling",
     text: "I like arriving somewhere new, and learning how a place and its people work.",
     ratio: "4 / 3",
-    image: null,
+    image: {
+      src: "/images/travel-temple.jpg",
+      alt: "A Buddhist temple courtyard with a carved stone wall, a blue-roofed shrine and striped flags under a bright sky.",
+      width: 1600,
+      height: 1066,
+    },
+    more: [
+      {
+        src: "/images/travel-rocks.jpg",
+        alt: "Anshika in sunglasses, making a peace sign on a narrow path between tall rock walls.",
+        width: 724,
+        height: 965,
+      },
+      {
+        src: "/images/travel-coast.jpg",
+        alt: "A city coastline at night from high up, with lit towers beside dark waves.",
+        width: 576,
+        height: 768,
+      },
+      {
+        src: "/images/travel-stupa.jpg",
+        alt: "A white stupa with two bronze statues in front and a glass tower behind it.",
+        width: 360,
+        height: 480,
+      },
+    ],
   },
   {
     title: "Volunteering & Community Service",

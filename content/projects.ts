@@ -128,18 +128,18 @@ export const projects: Project[] = [
     accent: "Stream",
     joined: true,
     tag: "Data pipeline, 2026",
-    kind: "Data engineering · Python · SQL",
-    summary: "A daily market-data pipeline that validates stock prices, stores them in a time-series database and computes technical features. It's safe to re-run.",
+    kind: "Data engineering · Python · dbt",
+    summary: "A daily market-data pipeline that validates stock prices, computes technical features and builds a tested warehouse for Tableau dashboards.",
     label: [
-      { term: "Medium", value: "Python, pandas, PostgreSQL with TimescaleDB, Airflow, Docker, Terraform, GitHub Actions" },
-      { term: "Dimensions", value: "5 tickers, 2,253 trading days each, 2018 to December 2026" },
+      { term: "Medium", value: "Python, pandas, PostgreSQL with TimescaleDB, dbt, Airflow, Tableau, Docker, Terraform, GitHub Actions" },
+      { term: "Dimensions", value: "5 tickers, 11,290 daily prices, 2018 to December 2026" },
       { term: "Provenance", value: "Yahoo Finance daily prices, via yfinance" },
       { term: "Status", value: "Runs locally. The AWS setup is tested as code, not deployed." },
     ],
     problem:
       "Market data arrives with gaps, bad rows and prices that get restated later. A pipeline that runs every day has to handle all three without duplicating rows or quietly storing mistakes.",
     approach:
-      "Each run saves the raw download, rejects bad rows with a logged reason, merges the rest into TimescaleDB and computes returns, volatility, RSI and Bollinger Bands. Airflow schedules it per ticker, with retries and a data check after every load.",
+      "Each run saves the raw download, rejects bad rows with a logged reason, merges the rest into TimescaleDB and computes returns, volatility, RSI and Bollinger Bands. dbt then turns those tables into a star schema that feeds three Tableau dashboards. Airflow schedules it all, with retries and a data check after every load.",
     decisions: [
       {
         title: "Compare prices with a tolerance",
@@ -166,13 +166,13 @@ export const projects: Project[] = [
         note: "A real Airflow run on my laptop, shown below.",
       },
       {
-        claim: "50 automated tests",
-        detail: " cover the features, database merges, validation and scheduling.",
-        note: "46 pipeline tests and 4 Airflow tests, run by GitHub Actions on every push.",
+        claim: "69 data tests on the warehouse",
+        detail: " check keys, ranges, links between tables, and that every price arrives.",
+        note: "Another 52 tests cover the pipeline and the Airflow workflow. GitHub Actions runs them all on every push.",
       },
     ],
     limits:
-      "It covers daily prices only, from an unofficial source that suits learning and wouldn't suit a commercial system. The AWS design is checked against a mocked provider, which can't prove that a real server would start correctly.",
+      "It covers daily prices only, from an unofficial source that suits learning and wouldn't suit a commercial system. The AWS design is checked against a mocked provider, which can't prove that a real server would start correctly. The warehouse SQL also runs on BigQuery, but only on a local emulator so far.",
     links: [{ label: "Code", href: `${github}/QuantStream` }],
     gallery: [
       {
@@ -185,76 +185,126 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "operations-intelligence",
-    name: "Operations",
-    accent: "Intelligence",
-    tag: "Interactive dashboard, 2026",
-    kind: "Data analytics · SQL · Streamlit",
-    summary: "An interactive procurement dashboard that shows where a budget drifts, which suppliers are slipping and what off-contract buying costs.",
+    slug: "va-contract-competition",
+    name: "VA Contract",
+    accent: "Competition",
+    tag: "Data analysis, 2026",
+    kind: "Data analytics · SQL · Tableau",
+    summary: "An analysis of $379.2 billion in Department of Veterans Affairs contracts, asking how many companies really compete for them.",
     label: [
-      { term: "Medium", value: "Python, SQL (SQLite), pandas, statsmodels, Plotly, Streamlit" },
-      { term: "Dimensions", value: "39,347 purchase orders, 140 suppliers, 6 pages" },
-      { term: "Provenance", value: "Synthetic data for a fictional manufacturer, with known patterns built in" },
-      { term: "Status", value: "Runs locally. Code not yet published." },
+      { term: "Medium", value: "Python, pandas, SQL (DuckDB), statsmodels, Tableau" },
+      { term: "Dimensions", value: "787,409 transactions, fiscal years 2019 to 2025" },
+      { term: "Provenance", value: "Public federal spending records from USAspending.gov" },
+      { term: "Status", value: "Complete, with recommendations. Independent of the VA." },
     ],
     problem:
-      "A company can sit almost exactly on budget and still have serious problems underneath. In this dataset, 2025 spend is only 2.1% over, but that nets $10.0M of overruns against $5.6M of underspend.",
+      "About 91% of the department's contract dollars are coded as competed. That sounds healthy, but it doesn't say how many companies made an offer, or where only one did.",
     approach:
-      "I built a seeded pipeline that generates, cleans and validates three years of purchasing data, then defined every metric in SQL. Filters apply across the whole dashboard, and chart titles recalculate to state the finding for whatever is on screen.",
+      "I cleaned seven years of public records in Python, modeled them in SQL and checked every year against the published totals. Regression models then compared awards of a similar product, size and year. A four-page Tableau workbook and a set of recommendations present the results.",
     decisions: [
       {
-        title: "Compare like with like",
-        body: "Off-contract orders look 42% dearer, but they're a different mix of items. A regression compares the same item, month and order size instead.",
+        title: "Reconcile before analyzing",
+        body: "The first totals ran millions too high. The extra rows were contract vehicles rather than awards, and removing them brought every year within 0.012% of the published figure.",
       },
       {
-        title: "Correct for looking 140 times",
-        body: "Testing every supplier would flag about seven by chance. The delivery alerts correct for that before calling a decline real.",
+        title: "Count offers only where they're clear",
+        body: "On an order, the offer count may describe the parent contract. One-offer rates use the 63,393 competed stand-alone awards, a small share of the dollars.",
       },
       {
-        title: "Count overdue orders as late",
-        body: "Measuring only delivered orders leaves out the worst cases and flatters the on-time rate.",
+        title: "Compare offices on similar work",
+        body: "Offices buy different things. Each one is measured against what its own mix of products, sizes and years would predict.",
       },
     ],
     results: [
       {
-        claim: "The real premium was 9.8%, not 42%",
-        detail: ", once off-contract orders were compared like for like.",
-        note: "95% interval 8.6% to 11.0%. The effect was designed into the data, so this shows the method recovers it.",
+        claim: "Only 7% of dollars went to competed stand-alone contracts",
+        detail: ". Another 59% were orders on competed contracts held by a single company.",
+        note: "Shares of the $379.2B total. The other competed dollars were orders on shared contracts.",
       },
       {
-        claim: "One supplier flagged out of 140",
-        detail: ": the one whose on-time rate fell from 76% to 60%.",
-        note: "Fisher exact tests with Benjamini-Hochberg correction. It was the only decline built into the data.",
+        claim: "Three companies went from 35% to 59%",
+        detail: " of the dollars between 2019 and 2025.",
+        note: "Fiscal years, grouped by parent company under current ownership.",
       },
       {
-        claim: "A $20.9M rise, fully explained",
-        detail: " as $11.1M of volume and $9.8M of price.",
-        note: "2024 to 2025. The two parts reconcile exactly to the change in spend.",
+        claim: "One in three awards drew a single offer",
+        detail: ", and just over half of those were for medical and surgical supplies.",
+        note: "36.1% of 63,393 competed stand-alone awards. 11,759 of the 22,896 one-offer awards were medical supplies.",
       },
     ],
     limits:
-      "The company, its suppliers and every figure here are synthetic, because I found no public dataset that combines budgets, delivery promises and approval times. The results show the method works. They aren't business outcomes.",
-    links: [],
+      "The data shows where to look. It can't show savings or waste, because it has no price for the same item bought two ways. Awards set aside for veteran-owned firms drew one offer less often, but that's an association, since those markets may have had more bidders to begin with.",
+    links: [
+      { label: "Code", href: `${github}/va-contract-competition` },
+      { label: "Recommendations", href: `${github}/va-contract-competition/blob/main/docs/RECOMMENDATIONS.md` },
+    ],
+    gallery: [],
+  },
+  {
+    slug: "retailiq",
+    name: "Retail",
+    accent: "IQ",
+    joined: true,
+    tag: "Analytics warehouse, 2026",
+    kind: "Analytics engineering · dbt · Tableau",
+    summary: "A retail data warehouse and Tableau dashboards that find products missing from the shelf and estimate what each gap costs.",
+    label: [
+      { term: "Medium", value: "Python, pandas, dbt, DuckDB, BigQuery SQL, Airflow, Docker, GitHub Actions, Tableau" },
+      { term: "Dimensions", value: "10 stores, 96 products, 90 days, 30 dbt models" },
+      { term: "Provenance", value: "Synthetic data from a store simulation I built" },
+      { term: "Status", value: "Runs locally" },
+    ],
+    problem:
+      "A store can have a product in the back room and still lose the sale, because nobody refilled the shelf. The inventory system shows stock, so the gap is easy to miss.",
+    approach:
+      "I simulated ten stores hour by hour, then damaged the files the way real exports get damaged. Python cleans them, dbt builds and tests a star schema, and Airflow runs the steps. Five Tableau dashboards show where shelves are empty and what to fix first.",
+    decisions: [
+      {
+        title: "Keep every rejected row",
+        body: "Bad rows go to their own table with a reason. A wrong rule can then be found and undone.",
+      },
+      {
+        title: "Rank problems by money",
+        body: "The attention list uses estimated lost revenue. A weighted score would need weights that someone has to defend.",
+      },
+      {
+        title: "Leave empty-shelf hours out of the sales rate",
+        body: "Counting them would make a product look slow exactly where it runs out most.",
+      },
+    ],
+    results: [
+      {
+        claim: "The estimate came within 4%",
+        detail: " of the truth: 12,143 lost units against the 12,652 that customers wanted and couldn't buy.",
+        note: "The simulation records real demand, which the warehouse never sees, so the estimate can be checked.",
+      },
+      {
+        claim: "6,626 times, the system was wrong about the shelf",
+        detail: ": it showed stock while the shelf was empty.",
+        note: "Out of 85,314 comparable product-days.",
+      },
+      {
+        claim: "156 data tests",
+        detail: " run on every build, covering keys, ranges, allowed values and links between tables.",
+        note: "They run on DuckDB and on a local BigQuery emulator, with matching totals.",
+      },
+    ],
+    limits:
+      "The stores and sales are simulated, so the numbers show that the pipeline works and say nothing about real shops. The BigQuery version has run on an emulator, not on Google Cloud.",
+    links: [{ label: "Code", href: `${github}/RetailIQ` }],
     cover: {
-      src: "/images/operations-overview.jpg",
-      alt: "The dashboard overview: spend, budget variance, on-time delivery and a ranked table of priorities.",
-      width: 1440,
-      height: 1030,
+      src: "/images/retailiq-overview.jpg",
+      alt: "The RetailIQ overview in Tableau: revenue, shelf availability, stockouts and the biggest estimated losses by store and category.",
+      width: 1524,
+      height: 784,
     },
     gallery: [
       {
-        src: "/images/operations-suppliers.jpg",
-        alt: "The suppliers page: on-time rate plotted against spend, and the most concentrated categories.",
-        width: 1440,
-        height: 1030,
-        caption: "Suppliers. On-time rate against spend, and who each category depends on.",
-      },
-      {
-        src: "/images/operations-savings.jpg",
-        alt: "The savings page: off-contract share by department and the items with the largest price gaps.",
-        width: 1440,
-        height: 1030,
-        caption: "Savings. Off-contract buying by department and item.",
+        src: "/images/retailiq-stockouts.jpg",
+        alt: "The stockouts dashboard: stockouts by day and cause, hours to refill by store, and products by estimated lost revenue.",
+        width: 1524,
+        height: 784,
+        caption: "Stockouts. What caused them, and how long each store takes to refill.",
       },
     ],
   },
@@ -531,11 +581,6 @@ export const projects: Project[] = [
 
 // Being built, with no case study yet. Listed after the finished projects.
 export const inDevelopment = [
-  {
-    name: "VA Contract",
-    accent: " Competition",
-    summary: "Who really competes for the Department of Veterans Affairs' contracts, using 787,409 public spending records. The analysis is done and a Tableau dashboard is next.",
-  },
   {
     name: "pq",
     accent: "ready",
