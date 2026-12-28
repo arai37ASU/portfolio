@@ -8,34 +8,44 @@ export const interlude: { text: string; mark?: boolean }[][] = [
   [{ text: "Since 2023, a " }, { text: "Fulton Ambassador", mark: true }, { text: " for the engineering school." }],
 ];
 
-// To add a photo: put the file in public/images, then replace null with
-// { src: "/images/your-photo.jpg", alt: "What the photo shows", width: 1200, height: 1500 }
-// "more" is an optional row of smaller photos under the main one.
-export const interests: { title: string; plate: string; text: string; ratio: string; image: ProjectImage | null; more?: ProjectImage[] }[] = [
+export type StackPhoto = ProjectImage & {
+  focus?: string; // which part stays in view when a wide photo is cropped to a card, as in "92% 50%"
+};
+
+// Each section shows its photos as a stack of cards, first one on top.
+// To add a photo: put the file in public/images, then add it to the list.
+export const interests: { title: string; plate: string; text: string; photos: StackPhoto[] }[] = [
   {
     title: "Painting",
     plate: "Painting",
     text: "Painting is how I make something with no brief and no tests. It's the part of my week that's only about colour.",
-    ratio: "4 / 5",
-    image: {
-      src: "/images/painting-carnations.jpg",
-      alt: "Two small paintings of pink and purple carnations tied with a lace bow, in ornate gold oval frames.",
-      width: 916,
-      height: 572,
-    },
+    photos: [
+      {
+        src: "/images/painting-carnations-one.jpg",
+        alt: "A small painting of pink and purple carnations tied with a lace bow, in an ornate gold oval frame.",
+        width: 429,
+        height: 572,
+      },
+      {
+        src: "/images/painting-carnations-two.jpg",
+        alt: "A second small painting of pink and purple carnations tied with a lace bow, in an ornate gold oval frame.",
+        width: 429,
+        height: 572,
+      },
+    ],
   },
   {
     title: "Traveling",
     plate: "Traveling",
     text: "I like arriving somewhere new, and learning how a place and its people work.",
-    ratio: "4 / 3",
-    image: {
-      src: "/images/travel-temple.jpg",
-      alt: "A Buddhist temple courtyard with a carved stone wall, a blue-roofed shrine and striped flags under a bright sky.",
-      width: 1600,
-      height: 1066,
-    },
-    more: [
+    photos: [
+      {
+        src: "/images/travel-temple.jpg",
+        alt: "A Buddhist temple courtyard with a carved stone wall, a blue-roofed shrine and striped flags under a bright sky.",
+        width: 1600,
+        height: 1066,
+        focus: "92% 50%",
+      },
       {
         src: "/images/travel-rocks.jpg",
         alt: "Anshika in sunglasses, making a peace sign on a narrow path between tall rock walls.",
@@ -60,7 +70,6 @@ export const interests: { title: string; plate: string; text: string; ratio: str
     title: "Volunteering & Community Service",
     plate: "Volunteering",
     text: "I like giving my time close to home, from Pitchfork Pantry to helping new students find their way around ASU.",
-    ratio: "1 / 1",
-    image: null,
+    photos: [],
   },
 ];

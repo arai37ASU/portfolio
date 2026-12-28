@@ -793,12 +793,15 @@
   translate: 0 0.2rem;
 }
 
-/* Away from the keyboard: two pieces hung at different heights */
+/* Away from the keyboard: a stack of photo cards for each interest */
+#beyond {
+  overflow-x: clip; /* a swiped card can leave the page without making it scroll sideways */
+}
+
 .beyond {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
-  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .beyond-piece {
@@ -807,23 +810,8 @@
   align-content: start;
 }
 
-.beyond-piece {
-  grid-column: span 4;
-}
-
-/* Traveling has four photos, so it takes the wide side and the other two stack beside it. */
-.beyond-piece[data-wide] {
-  grid-column: 5 / -1;
-  grid-row: 1 / span 2;
-}
-
-.beyond-more {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.875rem;
-}
-
-.beyond-piece h3 {
+.beyond-piece h3,
+.stack-all h3 {
   color: var(--rubric);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -832,17 +820,155 @@
   line-height: 1.05;
 }
 
-.beyond-piece .plate img {
-  transition: scale 900ms var(--ease-out);
+.stack {
+  display: grid;
+  grid-template-rows: auto auto minmax(2.75rem, auto);
+  gap: 0.5rem;
+  padding-right: 13%; /* room for the cards behind to show */
 }
 
-.beyond-piece:hover .plate img {
-  scale: 1.03;
+.stack-bar {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 2.75rem;
+}
+
+.stack button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--rubric);
+  cursor: pointer;
+}
+
+.stack button:hover {
+  color: var(--wine);
+}
+
+.stack-cards {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+.stack-cards[data-many] {
+  cursor: grab;
+  touch-action: pan-y; /* sideways swipes move the cards, up and down still scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stack-cards[data-many]:active {
+  cursor: grabbing;
+}
+
+.stack-card {
+  --spread: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--wine);
+  box-shadow: 0 0.5rem 1.5rem rgb(40 10 22 / 0.18);
+  transform: translateX(calc(var(--place, 0) * var(--spread) * 4.5%)) rotate(calc(var(--place, 0) * var(--spread) * 1.6deg)) scale(calc(1 - var(--place, 0) * 0.04));
+  transition: transform 520ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .stack-cards[data-many]:hover .stack-card {
+    --spread: 1.35;
+  }
+}
+
+.stack-card[data-dragging] {
+  transform: translateX(calc(var(--drag) * 1px)) rotate(calc(var(--drag) * 0.035deg));
+  transition: none;
+}
+
+.stack-card[data-out] {
+  transform: translateX(calc(var(--side) * 112%)) rotate(calc(var(--side) * 8deg));
+  transition: transform 260ms ease-in-out;
+}
+
+.stack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.stack-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* All the photos at once, uncropped */
+.stack-all {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cream);
+  color: var(--wine);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.stack-all[open] {
+  animation: stack-open 320ms var(--ease-out);
+}
+
+@keyframes stack-open {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+html:has(.stack-all[open]) {
+  overflow: hidden;
+}
+
+.stack-all-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 64rem;
+  margin: 0 auto 1.5rem;
+}
+
+.stack-all-grid {
+  columns: 2;
+  column-gap: 1rem;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.stack-all-grid img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 1.25rem;
+  break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-card,
+  .stack-card[data-out],
+  .stack-all[open] {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* An empty plate, waiting for a photograph. Burgundy cloth inside a gilt rule. */
 .empty-plate {
-  position: relative;
   display: grid;
   place-items: center;
   align-content: center;
@@ -1181,17 +1307,8 @@
   }
 
   .beyond {
-    grid-template-rows: none;
-  }
-
-  .beyond-piece,
-  .beyond-piece[data-wide] {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .beyond-more {
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 26rem);
+    justify-content: center;
   }
 
   .case-two > :first-child,
