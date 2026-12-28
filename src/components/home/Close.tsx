@@ -19,10 +19,6 @@ export function Close() {
           <a href={withBase("/evidence/")}>Evidence index</a>
           <a href={withBase("/notebook/")}>Open notebook</a>
         </p>
-        <p className="colophon">
-          Set in Bodoni Moda and Newsreader, built with Next.js and TypeScript. The burgundy comes from book cloth, and
-          the idea of marking a text in red is older than printing.
-        </p>
       </div>
     </section>
   );
