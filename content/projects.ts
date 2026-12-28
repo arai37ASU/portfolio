@@ -449,6 +449,77 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "pqready",
+    name: "pq",
+    accent: "ready",
+    joined: true,
+    tag: "Security tool, 2026",
+    kind: "Security · Python · C",
+    summary: "A scanner that finds the cryptography a future quantum computer could break, in code and on servers, and ranks what to replace first.",
+    label: [
+      { term: "Medium", value: "Python, FastAPI, OpenSSL, C, JavaScript, Docker, GitHub Actions" },
+      { term: "Dimensions", value: "5 source languages, 4 local TLS servers, 198 tests" },
+      { term: "Provenance", value: "Tested on sample code, installed Python packages and the public Kyber reference code" },
+      { term: "Status", value: "Complete. Runs locally." },
+    ],
+    problem:
+      "Large quantum computers will be able to break the public-key cryptography most software relies on, and traffic recorded today can be decrypted once they exist. Before anyone can replace it, they have to find where it's used.",
+    approach:
+      "I built a scanner that reads source code and checks TLS servers, then ranks every finding with the reasons shown. It exports a standard inventory and can fail a build that adds risky cryptography. In a separate experiment, I timed the Kyber reference code, the basis of the new key-exchange standard, before and after a known security fix.",
+    decisions: [
+      {
+        title: "Show the reasons behind every score",
+        body: "A score is a sum of written rules, printed next to the finding. Anyone who disagrees can point at the rule.",
+      },
+      {
+        title: "Trust only what was negotiated",
+        body: "My first server check reported post-quantum support that wasn't there. The connection had quietly fallen back to an older method, so now only the method actually used counts.",
+      },
+      {
+        title: "Keep scanning off the web",
+        body: "The dashboard only reads saved reports. If it could scan on request, anyone who opened it could make the server read private files.",
+      },
+    ],
+    results: [
+      {
+        claim: "All 65 code findings in real packages were real",
+        detail: ", but the first version had found only 38 of them.",
+        note: "2,239 files of installed Python packages. Comparing the results with a text search showed what was missing.",
+      },
+      {
+        claim: "A compiler setting decided whether a known bug leaked",
+        detail: ". One old Kyber function took up to 1.7% longer on some inputs than on others. I found no leak in the fixed code, or with a different compiler setting.",
+        note: "Apple M2, clang -Oz against -O3, five runs each. The 1.7% used inputs chosen to show it, and 0.9% used ordinary ones.",
+      },
+      {
+        claim: "Post-quantum key exchange cost bytes, not time",
+        detail: ": about 2,250 more bytes per connection, and 0.1 to 0.2 milliseconds.",
+        note: "40 handshakes per method on one laptop, with no network in between.",
+      },
+    ],
+    limits:
+      "It finds cryptography that's visible in the code, so anything chosen while the program runs is missed. Accuracy for Java, Go, JavaScript and C has only been measured on sample code. The timing results come from single functions on one laptop. They aren't an attack, and no key was recovered.",
+    links: [
+      { label: "Code", href: `${github}/pqready` },
+      { label: "Design notes", href: `${github}/pqready/blob/main/docs/DESIGN.md` },
+    ],
+    cover: {
+      src: "/images/pqready-readiness.jpg",
+      alt: "The pqready dashboard: 7 of 27 public-key uses are post-quantum, drawn as points on a lattice, above a table of four test servers.",
+      width: 1279,
+      height: 859,
+    },
+    gallery: [
+      {
+        src: "/images/pqready-timing.jpg",
+        alt: "Timing differences for five Kyber functions before and after the fix. Two rows show a leak before it and none after.",
+        width: 1279,
+        height: 859,
+        caption: "The timing lab. Kyber functions before and after the fix.",
+      },
+    ],
+  },
+  {
     slug: "gender-pay-gap",
     name: "Gender Pay",
     accent: "Gap",
@@ -580,13 +651,7 @@ export const projects: Project[] = [
 ];
 
 // Being built, with no case study yet. Listed after the finished projects.
-export const inDevelopment = [
-  {
-    name: "pq",
-    accent: "ready",
-    summary: "A scanner that finds the encryption in a codebase that a future quantum computer could break, so it can be replaced first.",
-  },
-];
+export const inDevelopment: { name: string; accent: string; summary: string }[] = [];
 
 export function fullName(project: Project) {
   if (!project.accent) return project.name;
