@@ -6,6 +6,7 @@ export const interlude: { text: string; mark?: boolean }[][] = [
   [{ text: "Five semesters", mark: true }, { text: " on the Dean's List, and a " }, { text: "Fulton Schools Graduate Scholarship", mark: true }, { text: "." }],
   [{ text: "Since 2024, a seat on the " }, { text: "General Member Board", mark: true }, { text: " of the Society of Women Engineers." }],
   [{ text: "Since 2023, a " }, { text: "Fulton Ambassador", mark: true }, { text: " for the engineering school." }],
+  [{ text: "In the summer of 2024, an " }, { text: "E2 Camp Counselor", mark: true }, { text: " at ASU." }],
 ];
 
 export type StackPhoto = ProjectImage & {

@@ -7,7 +7,7 @@ export type Role = {
   summary?: string;
 };
 
-// Titles and dates are exactly as on LinkedIn. The list is sorted when shown, so order here doesn't matter.
+// Titles and dates are as given by Anshika, and should match LinkedIn. The list is sorted when shown, so order here doesn't matter.
 export const roles: Role[] = [
   {
     title: "Learning Experience Design Assistant",
@@ -39,10 +39,11 @@ export const roles: Role[] = [
     start: "2025-02",
     end: "2026-05",
     mode: "On-site",
-    summary: "Supported financial documentation, resource requests and data management, coordinating operations across multiple teams.",
+    summary:
+      "Tracked about $200K a month in department budgets and purchases using Excel, Workday and Python, and built monthly reports that showed the team where the money went, broken down by faculty member.",
   },
   {
-    title: "Technical Services Operations Analyst",
+    title: "Operations Analyst",
     organization: "Engineering Technical Services, ASU",
     start: "2025-05",
     end: "2025-08",
@@ -51,7 +52,15 @@ export const roles: Role[] = [
       "Kept business processes running during limited staffing, supporting 200+ faculty, staff, students and vendors and tracking 150+ purchasing and travel transactions.",
   },
   {
-    title: "Section Leader",
+    title: "Data Analyst Intern",
+    organization: "Prodigy Limited",
+    start: "2025-05",
+    end: "2025-08",
+    summary:
+      "Cleaned, checked and analyzed 40,000+ business records with Python, SQL and Excel, and built Power BI and Tableau dashboards to track KPIs.",
+  },
+  {
+    title: "UGTA (Section Leader)",
     organization: "Arizona State University",
     start: "2024-08",
     end: "2025-05",
@@ -59,10 +68,12 @@ export const roles: Role[] = [
     summary: "Led weekly ASU 101 sessions for 100+ first-year engineering students.",
   },
   {
-    title: "E2 Camp Counselor",
-    organization: "Arizona State University",
+    title: "Software Engineering Intern",
+    organization: "Prodigy InfoTech",
     start: "2024-07",
-    end: "2024-08",
+    end: "2024-09",
+    summary:
+      "Built responsive web applications in JavaScript, HTML and CSS, then tested and debugged them for speed and for use across devices.",
   },
 ];
 

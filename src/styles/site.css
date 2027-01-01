@@ -216,7 +216,17 @@
 .fillet i:nth-child(3) { bottom: 0; }
 .fillet i:nth-child(4) { left: 0; }
 
+.engraving {
+  position: absolute;
+  inset: 0.875rem;
+  width: calc(100% - 1.75rem);
+  height: calc(100% - 1.75rem);
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: 1fr auto auto 1fr;

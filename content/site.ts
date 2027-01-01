@@ -4,11 +4,11 @@ export const site = {
   url: "https://arai37asu.github.io/portfolio",
   name: "Anshika Rai",
   description:
-    "Anshika Rai is a Computer Science master's student at Arizona State University focused on data science, analytics and machine learning.",
-  headline: ["Data Science", "Analytics", "Machine Learning"],
-  intro: "I'm a Computer Science master's student at Arizona State University, focused on data science, analytics and machine learning.",
-  aside: "I like turning complex data into clear insights, and building practical tools that help people make better decisions.",
-  openTo: "Open to data science, data analytics, data engineering and ML roles",
+    "Anshika Rai is a Computer Science master's student at Arizona State University, working toward the place where data, security and the cloud meet.",
+  headline: ["Data & AI", "Cybersecurity", "Cloud"],
+  intro: "I'm a Computer Science master's student at Arizona State University, working toward the place where data, security and the cloud meet.",
+  aside: "I like finding what the data is trying to say, and what someone might be trying to hide in it.",
+  openTo: "Open to data, machine learning, cybersecurity and cloud security roles",
   portrait: {
     src: "/images/anshika-portrait.jpg",
     alt: "Portrait of Anshika Rai, smiling, in glasses, a black blazer and a burgundy top.",

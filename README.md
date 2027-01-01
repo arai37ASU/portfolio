@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal website, with my data science, analytics and machine learning projects.
+My personal website, with my data, machine learning and security projects.
 
 **Live site:** https://arai37asu.github.io/portfolio/
 

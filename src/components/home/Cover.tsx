@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { site } from "@content/site";
 import { Field } from "@/components/prose/Field";
+import { Engraving } from "./Engraving";
 import { Fillet } from "./Fillet";
 import { withBase } from "@/lib/path";
 
@@ -28,6 +29,7 @@ function Name() {
 export function Cover() {
   return (
     <section aria-label="Introduction" className="cover surface-burgundy">
+      <Engraving />
       <Fillet />
       <div className="frame hero">
         <div className="hero-head">
