@@ -12,3 +12,5 @@ To run it locally:
 npm install
 npm run dev
 ```
+
+© 2027 Anshika Rai. All rights reserved. Please don't reuse the design, writing or photos without asking.

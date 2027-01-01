@@ -13,7 +13,7 @@ export type StackPhoto = ProjectImage & {
   focus?: string; // which part stays in view when a wide photo is cropped to a card, as in "92% 50%"
 };
 
-// Each section shows its photos as a stack of cards, first one on top.
+// Each section shows its photos as a stack of cards, first one on top. Photos of Anshika go last.
 // To add a photo: put the file in public/images, then add it to the list.
 export const interests: { title: string; plate: string; text: string; photos: StackPhoto[] }[] = [
   {
@@ -24,12 +24,6 @@ export const interests: { title: string; plate: string; text: string; photos: St
       {
         src: "/images/painting-carnations-one.jpg",
         alt: "A small painting of pink and purple carnations tied with a lace bow, in an ornate gold oval frame.",
-        width: 429,
-        height: 572,
-      },
-      {
-        src: "/images/painting-carnations-two.jpg",
-        alt: "A second small painting of pink and purple carnations tied with a lace bow, in an ornate gold oval frame.",
         width: 429,
         height: 572,
       },
@@ -60,10 +54,10 @@ export const interests: { title: string; plate: string; text: string; photos: St
         focus: "92% 50%",
       },
       {
-        src: "/images/travel-rocks.jpg",
-        alt: "Anshika in sunglasses, making a peace sign on a narrow path between tall rock walls.",
-        width: 724,
-        height: 965,
+        src: "/images/travel-dome.jpg",
+        alt: "A domed stone tomb with red arches, lit up at night and framed by dark leaves.",
+        width: 900,
+        height: 1600,
       },
       {
         src: "/images/travel-coast.jpg",
@@ -76,12 +70,6 @@ export const interests: { title: string; plate: string; text: string; photos: St
         alt: "A white stupa with two bronze statues in front and a glass tower behind it.",
         width: 360,
         height: 480,
-      },
-      {
-        src: "/images/travel-canyon-rail.jpg",
-        alt: "Anshika from behind, looking out over a wide red canyon under big clouds.",
-        width: 768,
-        height: 1024,
       },
       {
         src: "/images/travel-bay.jpg",
@@ -120,6 +108,18 @@ export const interests: { title: string; plate: string; text: string; photos: St
         width: 360,
         height: 480,
       },
+      {
+        src: "/images/travel-canyon-rail.jpg",
+        alt: "Anshika from behind, looking out over a wide red canyon under big clouds.",
+        width: 768,
+        height: 1024,
+      },
+      {
+        src: "/images/travel-rocks.jpg",
+        alt: "Anshika in sunglasses, making a peace sign on a narrow path between tall rock walls.",
+        width: 724,
+        height: 965,
+      },
     ],
   },
   {
@@ -128,37 +128,16 @@ export const interests: { title: string; plate: string; text: string; photos: St
     text: "I like giving my time close to home, from Pitchfork Pantry to helping new students find their way around ASU.",
     photos: [
       {
-        src: "/images/volunteering-table.jpg",
-        alt: "Anshika in a Fulton Ambassadors polo at an ASU Engineering table.",
-        width: 1024,
-        height: 768,
-        focus: "2% 50%",
-      },
-      {
         src: "/images/volunteering-hall.jpg",
         alt: "Students at tables in a large gym, seen from behind a table of foam pitchforks and sunglasses.",
         width: 768,
         height: 1024,
       },
       {
-        src: "/images/volunteering-books.jpg",
-        alt: "Anshika in an ASU Engineering name badge, in front of a bookshelf backdrop.",
-        width: 1024,
-        height: 768,
-        focus: "64% 50%",
-      },
-      {
         src: "/images/volunteering-archery.jpg",
         alt: "A group watching archery targets under tall pine trees.",
         width: 360,
         height: 480,
-      },
-      {
-        src: "/images/volunteering-evening.jpg",
-        alt: "Anshika in a Fulton Ambassadors polo beside a table of giveaways.",
-        width: 1024,
-        height: 768,
-        focus: "19% 50%",
       },
       {
         src: "/images/volunteering-rocks.jpg",
@@ -172,6 +151,27 @@ export const interests: { title: string; plate: string; text: string; photos: St
         width: 480,
         height: 360,
         focus: "0% 50%",
+      },
+      {
+        src: "/images/volunteering-table.jpg",
+        alt: "Anshika in a Fulton Ambassadors polo at an ASU Engineering table.",
+        width: 1024,
+        height: 768,
+        focus: "2% 50%",
+      },
+      {
+        src: "/images/volunteering-books.jpg",
+        alt: "Anshika in an ASU Engineering name badge, in front of a bookshelf backdrop.",
+        width: 1024,
+        height: 768,
+        focus: "64% 50%",
+      },
+      {
+        src: "/images/volunteering-evening.jpg",
+        alt: "Anshika in a Fulton Ambassadors polo beside a table of giveaways.",
+        width: 1024,
+        height: 768,
+        focus: "19% 50%",
       },
     ],
   },

@@ -27,6 +27,21 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
 });
 
+// Tells browsers to load scripts, fonts and images only from this site, and never to send form
+// data or requests elsewhere. GitHub Pages can't set headers, so it goes in the page itself.
+// Left out in development, where the tooling needs more freedom.
+const policy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'", // Next.js writes inline scripts into every static page
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}, ${site.headline.join(", ")}`, template: `%s, ${site.name}` },
@@ -49,6 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <head>
+        {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={policy} />}
         <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
       </head>
       <body>
